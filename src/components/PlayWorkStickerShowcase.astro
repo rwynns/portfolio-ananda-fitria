@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import laptopMockup from '../assets/images/play-section/laptop-sticker-2.png';
+import catalogTop from '../assets/images/play-section/sticker-2.png';
+import catalogBottom from '../assets/images/play-section/sticker-3.png';
+---
+
+<section id="sticker-showcase-vol-2" aria-label="Work life sticker collection and Catalog Vol. 2">
+	<div class="showcase-grid">
+		<p>
+			A sticker collection inspired by working life, office routines, and the little things that happen
+			along the way. Turning everyday work experiences into fun and relatable illustrations.
+		</p>
+
+		<div class="laptop-frame">
+			<Image
+				class="laptop"
+				src={laptopMockup}
+				alt="Open laptop with Malas Tapi Sukses and Jangan Semangat stickers on the palm rest"
+				width={1440}
+				widths={[480, 768, 1080, 1440, 1920, 2560]}
+				sizes="(max-width: 820px) min(109vw, 49.2rem), min(77vw, 96rem)"
+			/>
+		</div>
+
+		<div class="catalog">
+			<Image
+				class="catalog-top"
+				src={catalogTop}
+				alt="Catalog Vol. 2 with illustrated work-life stickers, including Jangan Semangat and Besok Resign Ahh"
+				width={540}
+				widths={[320, 540, 810, 1080]}
+				sizes="(max-width: 820px) min(82vw, 31.4rem), min(27vw, 34rem)"
+			/>
+			<Image
+				class="catalog-bottom"
+				src={catalogBottom}
+				alt="More work-life stickers, including Malas Tapi Sukses and Apa Sih Yang Dikejar"
+				width={420}
+				widths={[240, 420, 640, 840]}
+				sizes="(max-width: 820px) min(63vw, 24.2rem), min(21vw, 26rem)"
+			/>
+		</div>
+	</div>
+</section>
+
+<style>
+	section {
+		box-sizing: border-box;
+		display: grid;
+		align-content: center;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding: clamp(2rem, 5svh, 4rem) 3.2% clamp(2rem, 4svh, 3.5rem) 3.6%;
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+		color: #000;
+		font: 400 clamp(1rem, 1.28vw, 1.56rem) / 1.32 'Suisse Intl', sans-serif;
+	}
+
+	.showcase-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 2.17fr) minmax(0, 1fr);
+		grid-template-areas: 'laptop copy' 'laptop catalog';
+		column-gap: clamp(1rem, 3.2vw, 4rem);
+		row-gap: clamp(1rem, 1.9vw, 2.5rem);
+		inline-size: min(100%, 118rem);
+		margin-inline: auto;
+	}
+
+	p {
+		grid-area: copy;
+		margin: 0;
+	}
+
+	.laptop-frame,
+	.catalog {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.laptop-frame {
+		grid-area: laptop;
+		align-self: center;
+		aspect-ratio: 3588 / 2185;
+	}
+
+	.laptop,
+	.catalog-top,
+	.catalog-bottom {
+		position: absolute;
+		display: block;
+		block-size: auto;
+	}
+
+	.laptop {
+		/* Frame the visible artwork inside the transparent export. */
+		inset-block-start: -14.6%;
+		inset-inline-start: -1.4%;
+		inline-size: 122.94%;
+	}
+
+	.catalog {
+		grid-area: catalog;
+		aspect-ratio: 545 / 648;
+	}
+
+	.catalog-top {
+		inset-block-start: -12.5%;
+		inset-inline-start: -12%;
+		inline-size: 93%;
+	}
+
+	.catalog-bottom {
+		inset-block-start: 44%;
+		inset-inline-start: 31%;
+		inline-size: 72%;
+	}
+
+	@media (max-width: 820px) {
+		section {
+			padding: 2rem 6% 3rem;
+		}
+
+		.showcase-grid {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'copy' 'laptop' 'catalog';
+			row-gap: clamp(1.25rem, 5vw, 2rem);
+			max-inline-size: 40rem;
+		}
+
+		p {
+			max-inline-size: 48ch;
+			margin-inline: auto;
+			text-align: center;
+			text-wrap: pretty;
+		}
+
+		.catalog {
+			inline-size: min(100%, 34rem);
+			justify-self: center;
+		}
+	}
+</style>

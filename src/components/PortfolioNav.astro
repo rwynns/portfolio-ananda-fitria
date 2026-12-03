@@ -1,0 +1,249 @@
+---
+interface Props {
+    page?: "work" | "make" | "play" | "prototyping";
+}
+
+const { page } = Astro.props;
+const home = page ? "/" : "";
+---
+
+<header class:list={["portfolio-header", { "chapter-header": page }]}>
+    <a
+        class="wordmark"
+        href={`${home}#hero`}
+        aria-label={page ? "Ananda Fitria, home" : "Ananda Fitria, back to top"}
+    >
+        Ananda
+        <span>Fitria</span>
+    </a>
+
+    <nav aria-label="Portfolio">
+        <ul>
+            <li>
+                <a
+                    href={`${home}#about-me`}
+                    aria-current={page ? undefined : "location"}
+                >
+                    About Me
+                </a>
+            </li>
+            <li>
+                <a href={`${home}#table-of-contents`}>Table of Contents</a>
+            </li>
+            <li>
+                <a
+                    href="/work/"
+                    aria-current={page === "work" ? "page" : undefined}
+                >
+                    Work
+                </a>
+            </li>
+            <li>
+                <a
+                    href="/make/"
+                    aria-current={page === "make" ? "page" : undefined}
+                >
+                    Make
+                </a>
+            </li>
+            <li>
+                <a
+                    href="/play/"
+                    aria-current={page === "play" ? "page" : undefined}
+                >
+                    Play
+                </a>
+            </li>
+            <li>
+                <a
+                    href="/prototyping/"
+                    aria-current={page === "prototyping" ? "page" : undefined}
+                >
+                    Prototyping
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+    const header = document.querySelector<HTMLElement>(".portfolio-header");
+    const about = document.getElementById("about-me");
+    const contents = document.getElementById("table-of-contents");
+    const styledSections = Array.from(
+        document.querySelectorAll<HTMLElement>(
+            "[data-work-accent], [data-work-background]",
+        ),
+    );
+    const aboutLink = header?.querySelector('a[href="#about-me"]');
+    const contentsLink = header?.querySelector('a[href="#table-of-contents"]');
+
+    if (header && about && contents && aboutLink && contentsLink) {
+        const updateCurrentLocation = () => {
+            const stickyEdge = header.getBoundingClientRect().height + 2;
+            const atContents =
+                contents.getBoundingClientRect().top <= stickyEdge;
+            const atAbout =
+                !atContents && about.getBoundingClientRect().top <= stickyEdge;
+
+            if (atAbout) aboutLink.setAttribute("aria-current", "location");
+            else aboutLink.removeAttribute("aria-current");
+
+            if (atContents)
+                contentsLink.setAttribute("aria-current", "location");
+            else contentsLink.removeAttribute("aria-current");
+        };
+
+        updateCurrentLocation();
+        window.addEventListener("scroll", updateCurrentLocation, {
+            passive: true,
+        });
+        window.addEventListener("resize", updateCurrentLocation);
+    }
+
+    if (header && styledSections.length) {
+        const updateWorkHeader = () => {
+            const headerBounds = header.getBoundingClientRect();
+            const activeSection = styledSections.findLast((section) => {
+                const stickyEdge =
+                    section.dataset.workBackground === "transparent"
+                        ? headerBounds.top + 1
+                        : headerBounds.bottom + 2;
+                const { top, bottom } = section.getBoundingClientRect();
+                return top <= stickyEdge && bottom > stickyEdge;
+            });
+            const accent = activeSection?.dataset.workAccent ?? "";
+            const background = activeSection?.dataset.workBackground ?? "";
+            header.classList.toggle(
+                "work-header-overlay",
+                background === "transparent",
+            );
+            if (
+                header.style.getPropertyValue("--work-section-accent") !==
+                accent
+            ) {
+                header.style.setProperty("--work-section-accent", accent);
+            }
+            if (
+                header.style.getPropertyValue("--work-section-background") !==
+                background
+            ) {
+                header.style.setProperty(
+                    "--work-section-background",
+                    background,
+                );
+            }
+        };
+
+        updateWorkHeader();
+        window.addEventListener("scroll", updateWorkHeader, { passive: true });
+        window.addEventListener("resize", updateWorkHeader);
+    }
+</script>
+
+<style>
+    .portfolio-header {
+        position: sticky;
+        z-index: 10;
+        inset-block-start: 0;
+        box-sizing: border-box;
+        height: var(--portfolio-nav-height);
+        display: grid;
+        grid-template-columns: 24% minmax(0, 1fr);
+        align-items: center;
+        padding: 0.5rem 6% 0.5rem 4%;
+        background: #fff;
+        color: var(--portfolio-red);
+    }
+
+    .chapter-header {
+        background: var(--work-section-background, #fff);
+        color: var(--work-section-accent, #000000);
+    }
+
+    .work-header-overlay {
+        text-shadow:
+            0 1px 3px #000,
+            0 1px 6px #0009;
+    }
+
+    .wordmark {
+        display: block;
+        width: max-content;
+        color: inherit;
+        font-family: "I Eat Crayons", cursive;
+        font-size: clamp(1.45rem, 3.4vw, 4rem);
+        line-height: 0.9;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .wordmark span {
+        display: block;
+        font-size: 0.62em;
+        line-height: 1.05;
+    }
+
+    ul {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font:
+            400 clamp(0.625rem, 0.8vw, 1rem) / 1.3 "Suisse Intl",
+            sans-serif;
+        text-transform: uppercase;
+    }
+
+    nav a {
+        display: inline-flex;
+        box-sizing: border-box;
+        align-items: center;
+        min-block-size: 1.75rem;
+        padding-block: 0.2rem;
+        color: inherit;
+        text-underline-offset: 0.15em;
+    }
+
+    nav a[aria-current] {
+        font-weight: 700;
+    }
+
+    .chapter-header nav a[aria-current="page"] {
+        text-decoration-thickness: 0.15em;
+        text-underline-offset: 0.22em;
+    }
+
+    .chapter-header nav a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 700px) {
+        .portfolio-header {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto auto;
+            align-content: center;
+            gap: 0.25rem;
+            padding-inline: 6%;
+        }
+
+        ul {
+            display: grid;
+            grid-template-columns: 0.85fr 1.55fr 1fr;
+            column-gap: 0.5rem;
+            row-gap: 0.2rem;
+        }
+
+        .chapter-header ul {
+            font-size: 0.6875rem;
+        }
+
+        .chapter-header nav a {
+            inline-size: 100%;
+        }
+    }
+</style>

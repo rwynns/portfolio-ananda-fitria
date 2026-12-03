@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import starCharacter from '../assets/images/make-section/3d-1.png';
+import surfCharacter from '../assets/images/make-section/3d-2.png';
+import frogCharacter from '../assets/images/make-section/3d-3.png';
+import flowerCharacter from '../assets/images/make-section/3d-4.png';
+
+interface Props {
+	scene: 'star' | 'surf' | 'frog' | 'flower';
+}
+
+const { scene } = Astro.props;
+const scenes = {
+	star: {
+		media: '3d-1',
+		character: starCharacter,
+		alt: 'A rabbit holding a glowing orange star',
+		caption: '“Mom look I brought home a star”',
+		width: '49.5vw',
+	},
+	surf: {
+		media: '3d-2',
+		character: surfCharacter,
+		alt: 'A yellow character with a red nose and outstretched arms',
+		caption: 'Bro thinks he’s in a movie',
+		width: '47vw',
+	},
+	frog: {
+		media: '3d-3',
+		character: frogCharacter,
+		alt: 'A green frog character with a yellow belly',
+		caption: 'Bro hit the ground before i did',
+		endCaption: 'it’s ice creamover',
+		width: '42.4vw',
+	},
+	flower: {
+		media: '3d-4',
+		character: flowerCharacter,
+		alt: 'A character in pink floral clothes holding a green rosette',
+		caption: 'Found it anyway',
+		width: '44.4vw',
+	},
+};
+const details = scenes[scene];
+const { media, character, alt, caption, width } = details;
+---
+
+<section
+	id={`one-day-one-3d-${scene}`}
+	class={`make-scene ${scene}-scene`}
+	aria-labelledby={`${scene}-caption`}
+	data-work-background="transparent"
+	data-work-accent="#ffffff"
+>
+	<video
+		aria-hidden="true"
+		width="1440"
+		height="1006"
+		muted
+		loop
+		playsinline
+		preload="none"
+		poster={`/assets/videos/${media}-poster.webp`}
+	>
+		<source src={`/assets/videos/${media}-web.mp4`} type="video/mp4" />
+	</video>
+	<Image
+		class="scene-character"
+		src={character}
+		alt={alt}
+		width={960}
+		widths={[320, 480, 720, 960, 1440, 1920]}
+		sizes={`(max-width: 700px) 72vw, ${width}`}
+	/>
+	<h2 class="scene-caption" id={`${scene}-caption`}>{caption}</h2>
+	{'endCaption' in details && <p class="scene-caption scene-caption-end">{details.endCaption}</p>}
+</section>
+
+<script>
+	const videos = document.querySelectorAll<HTMLVideoElement>('.make-scene video');
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const visibleVideos = new Set<HTMLVideoElement>();
+
+	const updatePlayback = (video: HTMLVideoElement) => {
+		if (visibleVideos.has(video) && !reducedMotion.matches) {
+			void video.play().catch(() => {});
+		} else {
+			video.pause();
+		}
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		for (const entry of entries) {
+			const video = entry.target as HTMLVideoElement;
+			if (entry.isIntersecting) visibleVideos.add(video);
+			else visibleVideos.delete(video);
+			updatePlayback(video);
+		}
+	});
+
+	videos.forEach((video) => observer.observe(video));
+	reducedMotion.addEventListener('change', () => videos.forEach(updatePlayback));
+</script>
+
+<style>
+	section {
+		--character-start: 0%;
+		--character-width: 49.5%;
+		--caption-x: 43.4%;
+		--caption-y: 25.5%;
+		--video-y: 60%;
+		--mobile-video-x: 76%;
+		position: relative;
+		block-size: 100svh;
+		overflow: hidden;
+		background: #071223;
+		color: #fff;
+	}
+
+	.surf-scene {
+		--character-start: -3.8%;
+		--character-width: 47%;
+		--caption-x: 52%;
+		--caption-y: 20.6%;
+		--mobile-video-x: 82%;
+		background: #245369;
+	}
+
+	.frog-scene {
+		--character-width: 42.4%;
+		--caption-x: 41.3%;
+		--caption-y: 22.4%;
+		--video-y: 53%;
+		--mobile-video-x: 88%;
+		background: #17261a;
+	}
+
+	.flower-scene {
+		--character-width: 44.4%;
+		--caption-x: 41.3%;
+		--caption-y: 22.4%;
+		--video-y: 69%;
+		--mobile-video-x: 83%;
+		background: #3a2b13;
+	}
+
+	video {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		object-position: center var(--video-y);
+	}
+
+	@media (min-aspect-ratio: 10/7) {
+		.surf-scene video {
+			/* Crop the narrow border baked into the right edge of the clip. */
+			scale: 1.03;
+		}
+	}
+
+	.scene-character {
+		position: absolute;
+		inset-inline-start: var(--character-start);
+		inset-block-end: 0;
+		display: block;
+		inline-size: var(--character-width);
+		block-size: auto;
+	}
+
+	.scene-caption {
+		position: absolute;
+		inset-block-start: max(calc(var(--portfolio-nav-height) + 1rem), var(--caption-y));
+		inset-inline-start: var(--caption-x);
+		inline-size: max-content;
+		max-inline-size: 90%;
+		margin: 0;
+		transform: translate(-50%, -50%);
+		font: 400 clamp(1rem, 1.55vw, 1.9rem) / 1.25 'Suisse Intl', sans-serif;
+		text-align: center;
+		text-shadow: 0 1px 6px #000;
+		text-wrap: balance;
+	}
+
+	.scene-caption-end {
+		inset-block-start: auto;
+		inset-block-end: max(5.6%, env(safe-area-inset-bottom));
+		inset-inline-start: 78%;
+		transform: translate(-50%, 50%);
+	}
+
+	@media (max-width: 700px) {
+		video {
+			object-position: var(--mobile-video-x) var(--video-y);
+		}
+
+		.flower-scene video {
+			/* Crop the narrow border baked into the top edge of the clip. */
+			transform-origin: center bottom;
+			scale: 1.025;
+		}
+
+		.scene-character {
+			inline-size: 72%;
+		}
+
+		.scene-caption:not(.scene-caption-end) {
+			inset-inline-start: 50%;
+		}
+
+		.scene-caption-end {
+			inset-inline-start: 70%;
+		}
+	}
+</style>

@@ -1,0 +1,325 @@
+---
+import { Image } from "astro:assets";
+import work from "../assets/images/character.png";
+import make from "../assets/images/character-red.png";
+import play from "../assets/images/character-vest.png";
+import prototyping from "../assets/images/character-yellow.png";
+
+const chapters = [
+    {
+        id: "work",
+        title: "01 — WORK",
+        href: "/work/",
+        image: work,
+        projects: [
+            "Rumah Atsiri Indonesia",
+            { title: "Social Media", href: "/work/#social-media" },
+            {
+                title: "Website Atsiri Jawa",
+                href: "/work/#website-atsiri-jawa",
+            },
+            { title: "Marketing Tools", href: "/work/#marketing-tools" },
+            {
+                title: "Rosa Sculpture-Campaign Support",
+                href: "/work/#rosa-campaign-cover",
+            },
+        ],
+    },
+    {
+        id: "make",
+        title: "02 — MAKE",
+        href: "/make/",
+        image: make,
+        projects: [
+            { title: "Challange 1 Day 1 3D", href: "/make/#one-day-one-3d" },
+            { title: "Pattern Scarf", href: "/make/#scarf-pattern-design" },
+        ],
+    },
+    {
+        id: "play",
+        title: "03 — PLAY",
+        href: "/play/",
+        image: play,
+        projects: [
+            { title: "Funny Sticker Project", href: "/play/#funny-sticker-project" },
+        ],
+    },
+    {
+        id: "prototyping",
+        title: "04 — PROTOTYPING",
+        href: "/prototyping/",
+        image: prototyping,
+        projects: [
+            { title: "Final Project — Watch Design", href: "/prototyping/#watch-kala" },
+        ],
+    },
+];
+---
+
+<section id="table-of-contents" aria-labelledby="contents-title" tabindex="-1">
+    <div class="contents-layout">
+        <h2 id="contents-title">
+            Table of
+            <br /> Contents
+        </h2>
+
+        {chapters.map(({ id, title, href, image, projects }) => (
+            <section id={id} class="chapter" aria-labelledby={`${id}-title`}>
+                <div class="chapter-art">
+                    <Image
+                        src={image}
+                        alt=""
+                        width={320}
+                        widths={[160, 240, 320, 480]}
+                        sizes="(max-width: 480px) 7rem, (max-width: 820px) 9rem, min(15vw, 15rem)"
+                    />
+                </div>
+                <h3 id={`${id}-title`}>
+                    {href ? (
+                        <a href={href} class="chapter-link">
+                            <span>{title}</span>
+                            <svg
+                                class="chapter-arrow"
+                                viewBox="0 0 16 16"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M4 12 12 4M5 4h7v7"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </a>
+                    ) : (
+                        title
+                    )}
+                </h3>
+                <ul>
+                    {projects.map((project) => (
+                        <li>
+                            {typeof project === "string" ? (
+                                project
+                            ) : (
+                                <a class="project-link" href={project.href}>
+                                    {project.title}
+                                </a>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))}
+    </div>
+</section>
+
+<style>
+    #table-of-contents {
+        box-sizing: border-box;
+        display: grid;
+        align-content: center;
+        min-height: calc(100dvh - var(--portfolio-nav-height));
+        padding: clamp(1.5rem, 4dvh, 3rem) 0 clamp(2rem, 6dvh, 4rem);
+        background: #fff;
+        color: var(--portfolio-red);
+        font:
+            300 clamp(0.9rem, 1.3vw, 1.4rem) / 1.28 "Suisse Intl",
+            sans-serif;
+    }
+
+    #table-of-contents {
+        scroll-margin-block-start: var(--portfolio-nav-height);
+    }
+
+    .contents-layout {
+        --illustration-height: clamp(8rem, min(17.4vw, 28dvh), 18rem);
+        display: grid;
+        grid-template-columns: minmax(0, 27fr) minmax(0, 18fr) minmax(
+                0,
+                10fr
+            ) minmax(0, 18fr) minmax(0, 27fr);
+        align-items: start;
+        width: min(98%, 112rem);
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    h2 {
+        grid-area: 1 / 2 / 2 / 5;
+        margin: 0;
+        font:
+            400 clamp(3rem, 5vw, 6rem) / 1.18 "I Eat Crayons",
+            cursive;
+        text-transform: uppercase;
+    }
+
+    .chapter {
+        min-width: 0;
+        grid-row: 1;
+        scroll-margin-block-start: calc(var(--portfolio-nav-height) + 0.5rem);
+    }
+
+    #work {
+        grid-column: 1;
+    }
+
+    #make {
+        grid-column: 2;
+    }
+
+    #play {
+        grid-column: 4;
+    }
+
+    #prototyping {
+        grid-column: 5;
+    }
+
+    #make,
+    #play {
+        margin-block-start: min(15.5vw, 25dvh);
+    }
+
+    .chapter-art {
+        display: grid;
+        place-items: center;
+        overflow: clip;
+        overflow-clip-margin: 1.5rem;
+        height: var(--illustration-height);
+        margin-block-end: clamp(0.75rem, 1.45vw, 1.55rem);
+    }
+
+    .chapter-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
+        padding: 0.375rem 0.4rem;
+        margin-block: -0.375rem;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .chapter-link span {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+
+    .project-link {
+        color: inherit;
+        text-underline-offset: 0.2em;
+    }
+
+    .chapter a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    .chapter-link:focus-visible span {
+        text-decoration-thickness: 2px;
+    }
+
+    .chapter-arrow {
+        flex: none;
+        inline-size: 0.8em;
+        block-size: 0.8em;
+    }
+
+    .chapter-art img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: var(--illustration-height);
+        object-fit: contain;
+    }
+
+    h3 {
+        margin: 0;
+        font-size: inherit;
+        font-weight: 700;
+        text-wrap: balance;
+    }
+
+    .chapter:target h3:not(:has(.chapter-link)) {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        #work .chapter-art img {
+            view-transition-name: work-illustration;
+        }
+
+        #make .chapter-art img {
+            view-transition-name: make-illustration;
+        }
+
+        #play .chapter-art img {
+            view-transition-name: play-illustration;
+        }
+
+        #prototyping .chapter-art img {
+            view-transition-name: prototyping-illustration;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .chapter-link:hover span {
+            text-decoration-thickness: 2px;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .chapter-arrow {
+            transition: transform 140ms ease-out;
+        }
+
+        .chapter-link:hover .chapter-arrow {
+            transform: translateX(3px);
+        }
+    }
+
+    ul {
+        margin: 0.25rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        text-wrap: balance;
+    }
+
+    @media (max-width: 820px) {
+        .contents-layout {
+            --illustration-height: clamp(8rem, 27vw, 10.5rem);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1.5rem, 4vw, 2.25rem) clamp(0.5rem, 3vw, 1.5rem);
+            width: min(92%, 38rem);
+        }
+
+        h2 {
+            grid-area: 1 / 1 / 2 / -1;
+        }
+
+        .chapter:is(#work, #make, #play, #prototyping) {
+            grid-area: auto;
+            margin-block-start: 0;
+        }
+
+        .chapter-art {
+            margin-block-end: 0.625rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .contents-layout {
+            --illustration-height: clamp(7rem, 33vw, 9rem);
+        }
+
+        h3 {
+            font-size: 0.95em;
+        }
+    }
+</style>

@@ -1,0 +1,33 @@
+---
+import fragrances from '../assets/images/work-section/ig-aj/1.jpg';
+import beksan from '../assets/images/work-section/ig-aj/2.png';
+import javaneseWisdom from '../assets/images/work-section/ig-aj/3.png';
+import aromaBlend from '../assets/images/work-section/ig-aj/4.jpg';
+import mangsaKapitu from '../assets/images/work-section/ig-aj/5.jpg';
+import wayang from '../assets/images/work-section/ig-aj/6.jpg';
+import building from '../assets/images/work-section/ig-aj/main-trimmed.png';
+import AtsiriJawaLogo from '../assets/images/work-section/logo-aj.svg';
+import WorkShowcaseGallery from './WorkShowcaseGallery.astro';
+
+const posts = [
+	{ image: fragrances, alt: 'The Seven Fragrances cover with red flowers and greenery' },
+	{ image: beksan, alt: 'Introducing Beksan Laku Jawi to Nusantara cover featuring a dancer' },
+	{ image: javaneseWisdom, alt: 'A Timeless Javanese Wisdom cover showing hands at work on a woven mat' },
+	{ image: wayang, alt: 'Instagram cover featuring a gold wayang puppet' },
+	{ image: mangsaKapitu, alt: 'Mangsa Kapitu cover showing a lone tree and its seasonal traits' },
+	{ image: aromaBlend, alt: 'Aroma blend cover with botanical illustrations framing a question about mangsa' },
+];
+---
+
+<WorkShowcaseGallery
+	id="instagram-atsiri-jawa"
+	handle="@atsirijawa"
+	accent="#22543d"
+	description="During my first three months, I also developed Instagram visuals for Atsiri Jawa, highlighting its brand identity, products, and stories."
+	building={{ image: building, alt: 'Architectural sketch of the Atsiri Jawa entrance and surrounding trees' }}
+	slides={posts}
+	compactIllustration
+	bleedIllustration
+>
+	<AtsiriJawaLogo slot="logo" role="img" aria-label="Atsiri Jawa" />
+</WorkShowcaseGallery>

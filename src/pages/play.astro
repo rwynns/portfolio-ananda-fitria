@@ -1,0 +1,151 @@
+---
+import { Image } from "astro:assets";
+import character from "../assets/images/character-vest.png";
+import ChapterNavigation from "../components/ChapterNavigation.astro";
+import PlayStickerProject from "../components/PlayStickerProject.astro";
+import PlayStickerShowcase from "../components/PlayStickerShowcase.astro";
+import PlayWorkStickerShowcase from "../components/PlayWorkStickerShowcase.astro";
+import PortfolioNav from "../components/PortfolioNav.astro";
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+---
+
+<PortfolioLayout title="Play — Ananda Fitria">
+    <PortfolioNav page="play" />
+    <main>
+        <section class="play-intro" aria-labelledby="play-title">
+            <div class="play-cover">
+                <h1 id="play-title">PLAY</h1>
+                <Image
+                    class="play-character"
+                    src={character}
+                    alt=""
+                    width={320}
+                    widths={[160, 240, 320, 480, 640]}
+                    sizes="(max-width: 700px) clamp(7rem, 33vw, 10.5rem), min(16.6vw, 20rem)"
+                    loading="eager"
+                    fetchpriority="high"
+                />
+                <p class="play-subtitle">
+                    <a href="#funny-sticker-project">Funny Sticker Project</a>
+                </p>
+            </div>
+            <p class="play-description">
+                A playful exploration of creativity through personal sticker
+                projects. Experimenting with illustrations, characters,
+                expressions, and visual ideas to create fun, expressive, and
+                relatable designs. A space to enjoy the creative process, try
+                new styles, and let imagination run freely.
+            </p>
+        </section>
+        <PlayStickerProject />
+        <PlayStickerShowcase />
+        <PlayWorkStickerShowcase />
+    </main>
+    <ChapterNavigation next={{ title: 'Prototyping', href: '/prototyping/' }} />
+</PortfolioLayout>
+
+<style>
+    .play-intro {
+        box-sizing: border-box;
+        display: grid;
+        align-content: center;
+        min-block-size: calc(100svh - var(--portfolio-nav-height));
+        padding: clamp(1.5rem, 4svh, 3rem) 0 clamp(2.5rem, 7svh, 5.5rem);
+        background: #fff;
+        color: #000;
+        font:
+            400 clamp(1rem, 1.42vw, 1.72rem) / 1.32 "Suisse Intl",
+            sans-serif;
+        text-align: center;
+    }
+
+    .play-cover {
+        position: relative;
+        padding-block-start: min(12.6vw, 15.12rem);
+    }
+
+    h1 {
+        margin: 0;
+        padding-inline-end: min(4.3vw, 5.16rem);
+        font-size: clamp(4rem, 9.134vw, 10.96rem);
+        font-weight: 600;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+    }
+
+    .play-character {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: calc(50% + min(4.5vw, 5.4rem));
+        inline-size: min(16.6vw, 20rem);
+        block-size: auto;
+        pointer-events: none;
+    }
+
+    .play-subtitle {
+        margin: clamp(1rem, 2.2vw, 2.64rem) 0 0;
+        padding-inline-start: min(1.5vw, 1.8rem);
+        font-size: clamp(1rem, 1.62vw, 1.95rem);
+        font-weight: 700;
+    }
+
+    .play-subtitle a {
+        color: inherit;
+        text-decoration: none;
+        text-underline-offset: 0.18em;
+    }
+
+    .play-subtitle a:is(:hover, :focus-visible) {
+        text-decoration: underline;
+    }
+
+    .play-description {
+        max-inline-size: 98rem;
+        margin: clamp(2.25rem, 4.8vw, 5.5rem) auto 0;
+        inline-size: 86%;
+        text-wrap: balance;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .play-character {
+            view-transition-name: play-illustration;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .play-intro {
+            padding-block: 1.5rem 2.5rem;
+        }
+
+        .play-cover {
+            --character-width: clamp(7rem, 33vw, 10.5rem);
+            padding-block-start: calc(var(--character-width) * 0.78);
+            padding-inline-end: 26%;
+        }
+
+        h1 {
+            padding-inline-end: 0;
+            font-size: clamp(3.4rem, 14.5vw, 5.5rem);
+        }
+
+        .play-character {
+            inset-inline-start: min(
+                calc(50% + 12vw),
+                calc(97% - var(--character-width))
+            );
+            inline-size: var(--character-width);
+        }
+
+        .play-subtitle {
+            margin-block-start: 1.15rem;
+            padding-inline-start: 0;
+            font-size: clamp(0.95rem, 4vw, 1.25rem);
+        }
+
+        .play-description {
+            inline-size: min(88%, 34rem);
+            margin-block-start: 2rem;
+            text-wrap: pretty;
+        }
+    }
+</style>

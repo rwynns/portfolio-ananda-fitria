@@ -1,0 +1,31 @@
+---
+import community from '../assets/images/work-section/ig-rai/1.jpg';
+import recap from '../assets/images/work-section/ig-rai/2.jpg';
+import impactReport from '../assets/images/work-section/ig-rai/3.jpg';
+import aromates from '../assets/images/work-section/ig-rai/4.jpg';
+import menu from '../assets/images/work-section/ig-rai/5.jpg';
+import archive from '../assets/images/work-section/ig-rai/6.jpg';
+import building from '../assets/images/work-section/ig-rai/main.png';
+import RumahAtsiriLogo from '../assets/images/work-section/logo-rai.svg';
+import WorkShowcaseGallery from './WorkShowcaseGallery.astro';
+
+const posts = [
+	{ image: community, alt: 'Community Activities in Rumah Atsiri cover showing a group on a garden path' },
+	{ image: recap, alt: 'Kilas Balik Atsiri 2025 cover with a collage of the year’s work' },
+	{ image: impactReport, alt: 'Rumah Atsiri Impact Report 2024 cover overlooking the gardens' },
+	{ image: archive, alt: 'Misi Penyelamatan Ingatan cover featuring archival photographs and documents' },
+	{ image: menu, alt: 'Cita Rasa Atsiri menu cover with a rice dish topped with a fried egg' },
+	{ image: aromates, alt: 'Aromates Influence Banda Neira cover with two people among the plants' },
+];
+---
+
+<WorkShowcaseGallery
+	id="instagram-rumah-atsiri"
+	handle="@rumahatsiri"
+	accent="#af4424"
+	description="During my first three months, I created visual content for Rumah Atsiri Indonesia’s Instagram, supporting brand communication and social media engagement."
+	building={{ image: building, alt: 'Hand-drawn illustration of the Rumah Atsiri Indonesia building and its visitors' }}
+	slides={posts}
+>
+	<RumahAtsiriLogo slot="logo" role="img" aria-label="Rumah Atsiri Indonesia" />
+</WorkShowcaseGallery>

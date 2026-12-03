@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import challengeCharacter from '../assets/images/make-section/char-challenge.png';
+---
+
+<section id="one-day-one-3d" aria-labelledby="challenge-title">
+	<header>
+		<h2 id="challenge-title">Challenge <span>One Day One 3D</span></h2>
+	</header>
+	<Image
+		class="challenge-character"
+		src={challengeCharacter}
+		alt="Hand-drawn character holding up the characters 3 and D"
+		width={648}
+		widths={[320, 480, 648, 960, 1296]}
+		sizes="(max-width: 700px) min(82vw, 25rem), min(33.7vw, 40.5rem)"
+	/>
+	<p>
+		A personal daily challenge to create one 3D object or character every day. Using Nomad Sculpt, I explored different
+		shapes, forms, and modeling techniques while building consistency, creativity, and confidence in 3D design.
+	</p>
+</section>
+
+<style>
+	section {
+		--body-size: clamp(1rem, 1.35vw, 1.625rem);
+		box-sizing: border-box;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding-block: max(2rem, calc(min(9.6vw, 11.52rem) - var(--portfolio-nav-height))) clamp(3rem, 7vw, 8.4rem);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+		color: #000;
+		font: 400 var(--body-size) / 1.28 'Suisse Intl', sans-serif;
+		text-align: center;
+	}
+
+	header {
+		position: relative;
+		z-index: 1;
+	}
+
+	h2 {
+		margin: 0;
+		font: 400 clamp(3rem, 5.2vw, 6.25rem) / 1 'I Eat Crayons', cursive;
+	}
+
+	h2 span {
+		display: block;
+		margin-block-start: 0.2em;
+		font: 400 var(--body-size) / 1.28 'Suisse Intl', sans-serif;
+	}
+
+	.challenge-character {
+		display: block;
+		inline-size: min(33.7vw, 40.5rem);
+		block-size: auto;
+		margin: max(-5.25rem, -4.4vw) auto 0;
+	}
+
+	p {
+		inline-size: min(88%, 83rem);
+		margin: clamp(0.75rem, 1vw, 1.2rem) auto 0;
+		text-wrap: balance;
+	}
+
+	@media (max-width: 700px) {
+		section {
+			display: grid;
+			align-content: center;
+			padding-block: 2rem 3rem;
+		}
+
+		h2 span {
+			margin-block-start: 0.1em;
+		}
+
+		.challenge-character {
+			inline-size: min(82vw, 25rem);
+			margin-block-start: clamp(-2.75rem, -5vw, -0.75rem);
+		}
+
+		p {
+			max-inline-size: 34rem;
+			text-wrap: pretty;
+		}
+	}
+</style>

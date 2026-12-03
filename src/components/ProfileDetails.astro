@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import character from '../assets/images/character.png';
+
+const languages = [
+	{ name: 'Bahasa Indonesia', level: 'Native Speaker' },
+	{ name: 'English', level: 'Intermediate' },
+	{ name: 'Melayu', level: 'Intermediate' },
+];
+
+const experience = [
+	{ period: 'Oct, 2025 - Present', organization: 'Rumah Atsiri Indonesia', roles: ['Creative Team - Graphic Design'] },
+	{ period: 'July, 2024 - Nov, 2024', organization: 'Tactic Plastic', roles: ['Internship'] },
+	{ period: 'Jan, 2024 - Dec, 2024', organization: 'INDEC - Himpunan Desain Produk', roles: ['Head of Creative Media'] },
+	{ period: '2023', organization: 'PKKMB FIK Telkom', roles: ['Head of Artistic Division'] },
+	{
+		period: '2021-2023',
+		organization: 'Volunteer Experience',
+		roles: [
+			'YATC - Pulau Boleng, Labuan Bajo (2023)',
+			'Arah Pemuda Indonesia - Misool, Papua (2022)',
+			'INSPIRE - Banda Neira, Maluku (2021)',
+		],
+	},
+];
+---
+
+<section id="profile-details" aria-label="Education, skills, and experience">
+	<div class="profile-layout">
+		<div class="background-details">
+			<div>
+				<h2>Education</h2>
+				<p class="period">2021-2025</p>
+				<p class="university"><strong>Telkom University</strong></p>
+				<p>Bachelor of Product Design and Innovation<br />S.Ds | GPA: 3.88 / 4.00</p>
+			</div>
+
+			<div>
+				<h2>Expertise</h2>
+				<ul class="tools">
+					<li>Adobe Photoshop</li>
+					<li>Adobe Illustrator</li>
+					<li>Figma</li>
+					<li>Procreate</li>
+					<li>CapCut</li>
+					<li>Nomad Sculpt 3D</li>
+				</ul>
+			</div>
+
+			<div>
+				<h2>Language</h2>
+				<dl class="languages">
+					{languages.map(({ name, level }) => (
+						<div>
+							<dt>{name}</dt>
+							<dd>{level}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</div>
+
+		<div class="experience">
+			<h2>Experience</h2>
+			<ul>
+				{experience.map(({ period, organization, roles }) => (
+					<li>
+						<p class="period">{period}</p>
+						<p><strong>{organization}</strong></p>
+						{roles.map((role) => <p>{role}</p>)}
+					</li>
+				))}
+			</ul>
+		</div>
+
+		<Image
+			class="character"
+			src={character}
+			alt=""
+			width={480}
+			widths={[320, 480, 720, character.width]}
+			sizes="(max-width: 700px) min(53.5vw, 11.5rem), (max-width: 1000px) 10.5rem, min(20vw, 40dvh)"
+		/>
+	</div>
+</section>
+
+<script>
+	const character = document.querySelector('#profile-details .character');
+
+	if (character) {
+		let isVisible = false;
+		const updateAnimation = () => {
+			character.toggleAttribute('data-animate', isVisible && !document.hidden);
+		};
+
+		new IntersectionObserver(([entry]) => {
+			isVisible = entry.isIntersecting;
+			updateAnimation();
+		}).observe(character);
+
+		document.addEventListener('visibilitychange', updateAnimation);
+	}
+</script>
+
+<style>
+	section {
+		box-sizing: border-box;
+		display: grid;
+		align-content: center;
+		min-height: calc(100dvh - var(--portfolio-nav-height));
+		padding: clamp(1.5rem, 3.4dvh, 4.25rem) 0 clamp(2rem, 5dvh, 7.75rem);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+		color: var(--portfolio-red);
+		font: 300 clamp(1rem, min(1.3vw, 2.1dvh), 1.5rem) / 1.35 'Suisse Intl', sans-serif;
+	}
+
+	.profile-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 40.5fr) minmax(0, 38fr) minmax(0, 21.5fr);
+		column-gap: 3%;
+		width: min(78%, 95rem);
+		margin-inline: auto;
+	}
+
+	.background-details {
+		display: grid;
+		align-content: start;
+		gap: clamp(1.75rem, min(3.5vw, 5.5dvh), 4rem);
+	}
+
+	h2 {
+		margin: 0 0 0.4em;
+		font: 400 clamp(2.75rem, min(4.15vw, 7dvh), 5rem) / 1 'I Eat Crayons', cursive;
+	}
+
+	p,
+	ul,
+	dl,
+	dd {
+		margin: 0;
+	}
+
+	ul {
+		padding: 0;
+		list-style: none;
+	}
+
+	.period {
+		margin-bottom: 0.12em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.university {
+		margin-bottom: 0.28em;
+	}
+
+	strong {
+		font-weight: 700;
+	}
+
+	.tools {
+		display: grid;
+		grid-auto-flow: column;
+		grid-template: repeat(3, auto) / minmax(0, max-content) minmax(0, max-content);
+		column-gap: clamp(1rem, 2vw, 2.5rem);
+	}
+
+	.languages > div {
+		display: grid;
+		grid-template-columns: minmax(0, 8.75em) minmax(0, 1fr);
+		gap: 0.5em;
+	}
+
+	.experience ul {
+		display: grid;
+		gap: clamp(1rem, min(1.7vw, 2.8dvh), 2rem);
+	}
+
+	.character {
+		align-self: center;
+		display: block;
+		width: min(107%, 40dvh);
+		height: auto;
+		margin-block-start: min(2vw, 4dvh);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.character {
+			transform-origin: 58.5% 98.5%;
+			animation: character-rock 3s step-end infinite paused;
+		}
+
+		.character[data-animate] {
+			animation-play-state: running;
+		}
+	}
+
+	@keyframes character-rock {
+		0%, 35%, 75%, 100% {
+			transform: rotate(0deg);
+		}
+
+		22% {
+			transform: rotate(-5deg);
+		}
+
+		62% {
+			transform: rotate(5deg);
+		}
+	}
+
+	@media (max-width: 1000px) {
+		.profile-layout {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+			grid-template-rows: auto 1fr;
+			gap: 1.5rem 6%;
+			width: 88%;
+		}
+
+		.experience {
+			grid-area: 1 / 2 / 3 / 3;
+		}
+
+		.character {
+			grid-area: 2 / 1;
+			align-self: start;
+			justify-self: center;
+			width: min(100%, 10.5rem);
+			margin: 0;
+		}
+	}
+
+	@media (max-width: 700px) {
+		.profile-layout {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto;
+			gap: 2.25rem;
+		}
+
+		.experience,
+		.character {
+			grid-area: auto;
+		}
+
+		.character {
+			width: min(53.5vw, 11.5rem);
+		}
+	}
+</style>

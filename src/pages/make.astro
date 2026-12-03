@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import character from '../assets/images/character-red.png';
+import earthPortrait from '../assets/images/make-section/the-gifts-of-the-earth-1.png';
+import earthPattern from '../assets/images/make-section/the-gifts-of-the-earth-2.png';
+import peculiarPortrait from '../assets/images/make-section/a-peculliar-world-1.png';
+import peculiarPattern from '../assets/images/make-section/a-peculliar-world-2.png';
+import guardiansPortrait from '../assets/images/make-section/guardians-of-the-garden-1.png';
+import guardiansPattern from '../assets/images/make-section/guardians-of-the-garden-2.png';
+import uripPortrait from '../assets/images/make-section/urip-iku-urup-1.png';
+import uripPattern from '../assets/images/make-section/urip-iku-urup-2.png';
+import ChapterNavigation from '../components/ChapterNavigation.astro';
+import MakeOneDayOne3D from '../components/MakeOneDayOne3D.astro';
+import MakeOneDayOne3DGallery from '../components/MakeOneDayOne3DGallery.astro';
+import MakeOneDayOne3DScene from '../components/MakeOneDayOne3DScene.astro';
+import MakeScarfPattern from '../components/MakeScarfPattern.astro';
+import MakeScarfShowcase from '../components/MakeScarfShowcase.astro';
+import PortfolioNav from '../components/PortfolioNav.astro';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+---
+
+<PortfolioLayout title="Make — Ananda Fitria">
+	<PortfolioNav page="make" />
+	<main>
+		<section class="make-intro" aria-labelledby="make-title">
+			<div class="make-cover">
+				<h1 id="make-title">MAKE</h1>
+				<Image
+					class="make-character"
+					src={character}
+					alt=""
+					width={384}
+					widths={[192, 288, 384, 576, 768]}
+					sizes="(max-width: 700px) clamp(8rem, 37vw, 12rem), min(19.6vw, 23.5rem)"
+					loading="eager"
+					fetchpriority="high"
+				/>
+				<ul class="make-projects" aria-label="Projects">
+					<li><a href="#one-day-one-3d">Challange 1 Day 1 3D</a></li>
+					<li><a href="#scarf-pattern-design">Pattern Scarf</a></li>
+				</ul>
+			</div>
+			<p class="make-description">
+				A collection of personal creative projects that reflect my curiosity and passion for making things. Featuring
+				the 1 Day 1 3D Challenge and Scarf Pattern Design, this section explores different creative approaches
+				through 3D modeling, illustration, pattern development, color exploration, and visual storytelling.
+			</p>
+		</section>
+		<MakeOneDayOne3D />
+		<MakeOneDayOne3DGallery />
+		<MakeOneDayOne3DScene scene="star" />
+		<MakeOneDayOne3DScene scene="surf" />
+		<MakeOneDayOne3DScene scene="frog" />
+		<MakeOneDayOne3DScene scene="flower" />
+		<MakeScarfPattern />
+		<MakeScarfShowcase
+			id="the-gifts-of-the-earth"
+			title="The Gifts of the Earth"
+			description="A celebration of the plants that nourish and sustain life. Corn, rice, leaves, and organic forms are transformed into a harmonious botanical composition, symbolizing the richness and abundance of the earth."
+			portrait={earthPortrait}
+			portraitAlt="Ananda holding the finished botanical scarf in front of enlarged motifs"
+			pattern={earthPattern}
+			patternAlt="Square scarf pattern with symmetrical botanical motifs in green, lavender, red, and gold"
+		/>
+		<MakeScarfShowcase
+			id="a-peculiar-world"
+			title="A Peculiar World"
+			description="A playful composition built around a curious, imaginary figure surrounded by organic shapes, expressive lines, and unexpected details. The unusual character creates a sense of imagination and curiosity, while the flowing elements bring the whole design together in a fun and expressive way."
+			portrait={peculiarPortrait}
+			portraitAlt="Ananda holding the A Peculiar World scarf, surrounded by enlarged motifs from the design"
+			pattern={peculiarPattern}
+			patternAlt="Square scarf pattern with symmetrical imaginary figures and flowing lines in olive, rust, and pale blue"
+		/>
+		<MakeScarfShowcase
+			id="guardians-of-the-garden"
+			title="Guardians of the Garden"
+			description="Imagined creatures emerge among botanical forms, creating a playful yet mysterious ornamental world. Their symmetrical arrangement transforms the scarf into a mythical garden filled with movement, character, and hidden stories."
+			portrait={guardiansPortrait}
+			portraitAlt="Ananda holding the Guardians of the Garden scarf in front of enlarged motifs from the design"
+			pattern={guardiansPattern}
+			patternAlt="Square scarf with a rust-colored border, mirrored creatures, and blue and ochre botanical motifs"
+		/>
+		<MakeScarfShowcase
+			id="urip-iku-urup"
+			title="Urip Iku Urup"
+			description="Inspired by the Javanese philosophy Urip Iku Urup, this scarf portrays life as a flame—something that should glow, grow, and bring light to others. Abstract flame-like forms radiate from the center, creating a continuous flow of energy and warmth."
+			portrait={uripPortrait}
+			portraitAlt="Ananda holding the Urip Iku Urup scarf in front of enlarged motifs from the design"
+			pattern={uripPattern}
+			patternAlt="Square scarf pattern with mirrored orange, gold, and blue flame-like forms radiating from the center"
+		/>
+	</main>
+	<ChapterNavigation next={{ title: 'Play', href: '/play/' }} />
+</PortfolioLayout>
+
+<style>
+	.make-intro {
+		box-sizing: border-box;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding: max(1rem, calc(min(6.8vw, 8.16rem) - var(--portfolio-nav-height))) 0 clamp(2.5rem, 7.7vw, 9.25rem);
+		background: #fff;
+		color: #000;
+		font: 400 clamp(1rem, 1.692vw, 2.03rem) / 1.29 'Suisse Intl', sans-serif;
+		text-align: center;
+	}
+
+	.make-cover {
+		position: relative;
+		padding-block-start: min(16.2vw, 19.44rem);
+		padding-inline-end: min(4vw, 4.8rem);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(4rem, 9.134vw, 10.96rem);
+		font-weight: 600;
+		line-height: 0.95;
+	}
+
+	.make-character {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: calc(50% + min(4vw, 4.8rem));
+		inline-size: min(19.6vw, 23.5rem);
+		block-size: auto;
+		transform: rotate(-1.06deg);
+		pointer-events: none;
+	}
+
+	.make-projects {
+		margin: clamp(1rem, 2.55vw, 3.06rem) 0 0;
+		padding: 0;
+		list-style: none;
+		font-weight: 600;
+	}
+
+	.make-projects a {
+		color: inherit;
+		text-decoration: none;
+		text-underline-offset: 0.18em;
+	}
+
+	.make-projects a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+	}
+
+	.make-description {
+		max-inline-size: 101.2rem;
+		margin: clamp(1.5rem, 3vw, 3.6rem) auto 0;
+		inline-size: 84.3%;
+		text-wrap: balance;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.make-character {
+			view-transition-name: make-illustration;
+		}
+	}
+
+	@media (max-width: 700px) {
+		.make-intro {
+			display: grid;
+			align-content: center;
+			padding-block: 1.5rem 2.5rem;
+		}
+
+		.make-cover {
+			--character-width: clamp(8rem, 37vw, 12rem);
+			padding-block-start: calc(var(--character-width) * 0.92);
+			padding-inline-end: 14%;
+		}
+
+		h1 {
+			font-size: clamp(3.5rem, 15vw, 6rem);
+		}
+
+		.make-character {
+			inset-inline-start: min(calc(50% + 10vw), calc(96% - var(--character-width)));
+			inline-size: var(--character-width);
+		}
+
+		.make-projects {
+			margin-block-start: 0.75rem;
+		}
+
+		.make-description {
+			inline-size: min(88%, 34rem);
+			text-wrap: pretty;
+		}
+	}
+</style>

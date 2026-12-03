@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import stickerCharacter from '../assets/images/play-section/char-stiker.png';
+---
+
+<section id="funny-sticker-project" aria-labelledby="sticker-project-title">
+	<h2 id="sticker-project-title">Sticker Fun Project</h2>
+	<Image
+		class="sticker-character"
+		src={stickerCharacter}
+		alt="Hand-drawn character holding up a sign with illustrated letters reading STIKER"
+		width={420}
+		widths={[210, 320, 420, 640, 840]}
+		sizes="(max-width: 700px) min(62vw, 18rem), min(17.5vw, 21rem)"
+	/>
+	<p>
+		A collection of fun and playful sticker designs inspired by everyday moments and random ideas. Exploring
+		simple illustrations, expressive characters, and creative visuals through a relaxed and enjoyable design process.
+	</p>
+</section>
+
+<style>
+	section {
+		--body-size: clamp(1rem, 1.3vw, 1.56rem);
+		box-sizing: border-box;
+		display: grid;
+		align-content: center;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding: clamp(2rem, 4svh, 3.5rem) 0 clamp(2.5rem, 6svh, 5rem);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+		color: #000;
+		font: 400 var(--body-size) / 1.32 'Suisse Intl', sans-serif;
+		text-align: center;
+	}
+
+	h2 {
+		margin: 0;
+		font: 400 clamp(2.75rem, 5vw, 6rem) / 1 'I Eat Crayons', cursive;
+	}
+
+	.sticker-character {
+		display: block;
+		inline-size: min(17.5vw, 21rem);
+		block-size: auto;
+		margin: clamp(1.5rem, 2.8vw, 3.36rem) auto 0;
+	}
+
+	p {
+		inline-size: min(86%, 68vw, 82rem);
+		margin: clamp(1.75rem, 3.8vw, 4.5rem) auto 0;
+		text-wrap: balance;
+	}
+
+	@media (max-width: 700px) {
+		section {
+			padding-block: 2rem 3rem;
+		}
+
+		.sticker-character {
+			inline-size: min(62vw, 18rem);
+			margin-block-start: 1.5rem;
+		}
+
+		p {
+			inline-size: min(88%, 34rem);
+			margin-block-start: 1.75rem;
+			text-wrap: pretty;
+		}
+	}
+</style>

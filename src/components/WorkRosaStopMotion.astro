@@ -1,0 +1,67 @@
+<section
+	id="rosa-campaign-stop-motion"
+	aria-label="Rosa Campaign installation at Rumah Atsiri"
+	data-work-background="transparent"
+	data-work-accent="#ffffff"
+>
+	<video
+		aria-label="Stop motion of the pink Rosa installation inside Rumah Atsiri"
+		width="1620"
+		height="1080"
+		muted
+		loop
+		playsinline
+		preload="none"
+		poster="/assets/videos/stop-motion-rosa-poster.webp"
+	>
+		<source src="/assets/videos/stop-motion-rosa-web.mp4" type="video/mp4" />
+	</video>
+</section>
+
+<script>
+	const video = document.querySelector<HTMLVideoElement>('#rosa-campaign-stop-motion video');
+
+	if (video) {
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let inView = false;
+
+		const updatePlayback = () => {
+			if (inView && !reducedMotion.matches) {
+				// Keep the poster available when the browser blocks autoplay.
+				void video.play().catch(() => {});
+			} else {
+				video.pause();
+			}
+		};
+
+		new IntersectionObserver(([entry]) => {
+			inView = entry.isIntersecting;
+			updatePlayback();
+		}).observe(video);
+
+		reducedMotion.addEventListener('change', updatePlayback);
+	}
+</script>
+
+<style>
+	section {
+		block-size: 100svh;
+		overflow: hidden;
+		background: #332c23;
+	}
+
+	video {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		object-position: center 60%;
+	}
+
+	@media (min-aspect-ratio: 3/2) {
+		video {
+			scale: 1.26;
+			translate: 5% 0;
+		}
+	}
+</style>

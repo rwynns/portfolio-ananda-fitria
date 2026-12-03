@@ -1,0 +1,47 @@
+---
+import getaway from '../assets/images/work-section/ig-glamping/1.jpg';
+import studioRoom from '../assets/images/work-section/ig-glamping/2.png';
+import illustratedReview from '../assets/images/work-section/ig-glamping/3.jpg';
+import childrenActivities from '../assets/images/work-section/ig-glamping/4.jpg';
+import burnout from '../assets/images/work-section/ig-glamping/5.jpg';
+import glampingActivities from '../assets/images/work-section/ig-glamping/6.jpg';
+import cabin from '../assets/images/work-section/ig-glamping/main.png';
+import GlampingLogo from '../assets/images/work-section/logo-glamping.svg';
+import WorkShowcaseGallery from './WorkShowcaseGallery.astro';
+
+const posts = [
+	{ image: getaway, alt: 'Atsiri Glamping getaway cover with an illustrated traveler and suitcase' },
+	{ image: studioRoom, alt: 'Meet Studio Room cover featuring a bedroom at Atsiri Glamping' },
+	{ image: illustratedReview, alt: 'Illustrated review combining a building sketch, handwritten notes, and a photograph' },
+	{ image: glampingActivities, alt: 'Things to Do at Atsiri Glamping cover featuring an A-frame cabin' },
+	{ image: burnout, alt: 'Burnout awareness cover showing an illustration of a person at a laptop' },
+	{ image: childrenActivities, alt: 'What Can Children Do at Atsiri Museum and Atsiri Garden cover featuring a child in the garden' },
+];
+---
+
+<WorkShowcaseGallery
+	id="instagram-atsiri-glamping"
+	handle="@atsiriglamping"
+	accent="#646600"
+	description="After my first three months, I transitioned to managing Atsiri Glamping’s Instagram and have continued to create visual content to showcase its facilities, hospitality, and unique guest experiences up to the present."
+	building={{ image: cabin, alt: 'Hand-drawn Atsiri Glamping cabin with a planted terrace and a sun above the roof' }}
+	slides={posts}
+	compactIllustration
+>
+	<GlampingLogo slot="logo" role="img" aria-label="Rumah Atsiri Glamping" />
+	<p slot="gallery-caption" class="instagram-caption">
+		For more content, check out <a href="https://www.instagram.com/atsiriglamping/">@atsiriglamping</a> on Instagram
+	</p>
+</WorkShowcaseGallery>
+
+<style>
+	.instagram-caption {
+		margin: 0.75rem 0 0;
+		font-size: 0.875rem;
+	}
+
+	.instagram-caption a {
+		color: inherit;
+		text-underline-offset: 0.2em;
+	}
+</style>

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import scarfCharacter from '../assets/images/make-section/char-scarf.png';
+---
+
+<section id="scarf-pattern-design" aria-labelledby="scarf-title" data-work-background="#fff" data-work-accent="#000">
+	<h2 id="scarf-title">Scarf <span>Pattern Design</span></h2>
+	<Image
+		class="scarf-character"
+		src={scarfCharacter}
+		alt="Hand-drawn character wearing a flowing scarf with floral patterns"
+		width={480}
+		widths={[240, 320, 480, 720, 960]}
+		sizes="(max-width: 700px) min(58vw, 19rem), min(24.4vw, 29.3rem)"
+	/>
+	<p>
+		An exploration of pattern design through playful illustrations and visual compositions. Developed to create
+		a unique scarf pattern by combining colors, shapes, and graphic elements into a cohesive design.
+	</p>
+</section>
+
+<style>
+	section {
+		--body-size: clamp(1rem, 1.28vw, 1.54rem);
+		box-sizing: border-box;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding-block: max(2rem, calc(min(9.4vw, 11.28rem) - var(--portfolio-nav-height))) clamp(2.5rem, 5vw, 6rem);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+		color: #000;
+		font: 400 var(--body-size) / 1.28 'Suisse Intl', sans-serif;
+		text-align: center;
+	}
+
+	h2 {
+		margin: 0;
+		font: 400 clamp(3rem, 4.8vw, 5.76rem) / 1 'I Eat Crayons', cursive;
+	}
+
+	h2 span {
+		display: block;
+		margin-block-start: 0.45em;
+		font: 400 var(--body-size) / 1.28 'Suisse Intl', sans-serif;
+	}
+
+	.scarf-character {
+		display: block;
+		inline-size: min(24.4vw, 29.3rem);
+		block-size: auto;
+		margin: clamp(0.75rem, 1.1vw, 1.32rem) auto 0;
+		transform: translateX(-1vw);
+	}
+
+	p {
+		inline-size: min(86%, 65vw, 78rem);
+		margin: clamp(1.5rem, 4.55vw, 5.46rem) auto 0;
+		text-wrap: balance;
+	}
+
+	@media (max-width: 700px) {
+		section {
+			display: grid;
+			align-content: center;
+			padding-block: 2rem 3rem;
+		}
+
+		.scarf-character {
+			inline-size: min(58vw, 19rem);
+			transform: none;
+		}
+
+		p {
+			inline-size: min(88%, 34rem);
+			text-wrap: pretty;
+		}
+	}
+</style>

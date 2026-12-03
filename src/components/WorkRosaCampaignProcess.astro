@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import pic1 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-1.png';
+import pic2 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-2.png';
+import pic3 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-3.png';
+import pic4 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-4.png';
+import pic5 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-5.png';
+import pic6 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-6.png';
+import pic7 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-7.png';
+import pic8 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-8.png';
+import pic9 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-9.png';
+import pic10 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-10.png';
+import pic11 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-11.png';
+import pic12 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-12.png';
+import pic13 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-13.png';
+import pic14 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-14.png';
+import pic15 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-15.png';
+import pic16 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-16.png';
+import pic17 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-17.png';
+import pic18 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-18.png';
+import pic19 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-19.png';
+import pic20 from '../assets/images/work-section/marketing-tools/rosa-campaign/pic-20.png';
+
+const tiles = [
+	[pic1, 'Pink and green paint swatches above mixing cups'],
+	[pic2, 'Paint colors compared on a numbered sample board'],
+	'Process',
+	[pic3, 'Pink paint samples in clear cups'],
+	[pic4, 'Green paint samples in clear cups'],
+	[pic5, 'A hand selecting a pink color swatch'],
+	'Making',
+	[pic6, 'Sculpture components packed in a box'],
+	[pic7, 'White petal pieces in a workshop box'],
+	[pic8, 'Workshop team assembling white sculpture pieces'],
+	'Rosa',
+	[pic9, 'Unpainted floral sculpture forms on the workshop floor'],
+	[pic10, 'Close-up of a rose head with layered petals'],
+	'Campaign',
+	[pic11, 'Rose head and stem components being fitted together'],
+	[pic12, 'Branching sculpture stem mounted on its base'],
+	'Installation',
+	[pic13, 'Unpainted rose sculpture standing in the workshop'],
+	[pic14, 'Workshop team working on the assembled rose sculpture'],
+	[pic15, 'Primed two-stem rose sculpture'],
+	null,
+	[pic16, 'Workshop team shaping the oversized rose head'],
+	[pic17, 'Primed rose stems and a detached flower head'],
+	[pic18, 'Painted pink blooms on a green branching stem'],
+	null,
+	[pic19, 'Finished pink and green rose sculpture on its display base'],
+	[pic20, 'Wrapped rose sculpture secured in a wooden frame'],
+] as const;
+---
+
+<section
+	id="rosa-campaign-process"
+	aria-label="Rosa Campaign installation process"
+	data-work-background="#ffffff"
+	data-work-accent="#000000"
+>
+	<div class="process-grid">
+		{tiles.map((tile) => (
+			tile === null ? (
+				<div class="tile spacer" aria-hidden="true"></div>
+			) : typeof tile === 'string' ? (
+				<div class="tile label"><span>{tile}</span></div>
+			) : (
+				<div class="tile">
+					<Image
+						src={tile[0]}
+						alt={tile[1]}
+						width={400}
+						widths={[160, 240, 400, 603]}
+						sizes="(max-width: 700px) 31vw, 10.47vw"
+						format="webp"
+					/>
+				</div>
+			)
+		))}
+	</div>
+</section>
+
+<style>
+	section {
+		box-sizing: border-box;
+		display: grid;
+		align-content: center;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding: max(1.5rem, calc(10.52vw - var(--portfolio-nav-height))) 1.67% max(1.5rem, 2.03vw);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+		color: #000;
+	}
+
+	.process-grid {
+		display: grid;
+		grid-template-columns: repeat(9, minmax(0, 1fr));
+		gap: 0.21vw 0.3125vw;
+	}
+
+	.tile {
+		aspect-ratio: 201 / 276;
+		min-inline-size: 0;
+		overflow: hidden;
+	}
+
+	.tile:nth-child(n + 10):nth-child(-n + 18) {
+		aspect-ratio: 201 / 278;
+	}
+
+	.tile img {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+
+	.label {
+		display: grid;
+		place-items: center;
+		font-size: clamp(0.75rem, 1.25vw, 1.75rem);
+		line-height: 1.15;
+		text-align: center;
+	}
+
+	.label span {
+		transform: translateY(0.45vw);
+	}
+
+	@media (max-width: 700px) {
+		section {
+			min-block-size: auto;
+			padding: 1.5rem 3% 2.5rem;
+		}
+
+		.process-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 3px;
+		}
+
+		.tile:nth-child(n + 10):nth-child(-n + 18) {
+			aspect-ratio: 201 / 276;
+		}
+
+		.spacer {
+			display: none;
+		}
+
+		.label {
+			font-size: clamp(0.875rem, 3.3vw, 1.125rem);
+		}
+	}
+</style>

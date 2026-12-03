@@ -1,0 +1,136 @@
+---
+import { Image } from "astro:assets";
+import character from "../assets/images/character-yellow.png";
+import PortfolioClosing from "../components/PortfolioClosing.astro";
+import PortfolioNav from "../components/PortfolioNav.astro";
+import PrototypingKalaDesign from "../components/PrototypingKalaDesign.astro";
+import PrototypingKalaVideo from "../components/PrototypingKalaVideo.astro";
+import PrototypingWatchKala from "../components/PrototypingWatchKala.astro";
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+---
+
+<PortfolioLayout title="Prototyping — Ananda Fitria">
+    <PortfolioNav page="prototyping" />
+    <main>
+        <section class="prototyping-intro" aria-labelledby="prototyping-title">
+            <div class="prototyping-cover">
+                <h1 id="prototyping-title">PROTOTYPING</h1>
+                <Image
+                    class="prototyping-character"
+                    src={character}
+                    alt=""
+                    width={256}
+                    widths={[128, 256, 384, 512]}
+                    sizes="(max-width: 700px) clamp(5.5rem, 24vw, 8rem), min(12.9vw, 15.5rem)"
+                    loading="eager"
+                    fetchpriority="high"
+                />
+                <p class="prototyping-subtitle">
+                    <a href="#watch-kala">Final Project</a>
+                </p>
+            </div>
+            <p class="prototyping-description">
+                The final stage of the design process, focusing on developing and refining
+                design concepts into finished artworks. Bringing together visual elements,
+                composition, colors, and details to create polished designs that are ready
+                for presentation and production.
+            </p>
+        </section>
+        <PrototypingWatchKala />
+        <PrototypingKalaDesign />
+        <PrototypingKalaVideo />
+    </main>
+    <PortfolioClosing />
+</PortfolioLayout>
+
+<style>
+    .prototyping-intro {
+        box-sizing: border-box;
+        display: grid;
+        align-content: center;
+        min-block-size: calc(100svh - var(--portfolio-nav-height));
+        padding-block: 1.5rem clamp(3rem, 15svh, 10.125rem);
+        background: #fff;
+        color: #000;
+        font: 400 clamp(1rem, 1.692vw, 2.03rem) / 1.29 "Suisse Intl", sans-serif;
+        text-align: center;
+    }
+
+    .prototyping-cover {
+        position: relative;
+        padding-block-start: min(11.35vw, 13.62rem);
+    }
+
+    h1 {
+        margin: 0;
+        font-size: min(7.56vw, 9.072rem);
+        font-weight: 600;
+        line-height: 0.95;
+    }
+
+    .prototyping-character {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: calc(50% + min(23.6vw, 28.32rem));
+        inline-size: min(12.9vw, 15.5rem);
+        block-size: auto;
+        pointer-events: none;
+    }
+
+    .prototyping-subtitle {
+        margin: min(0.9vw, 1.08rem) 0 0;
+        font-weight: 700;
+    }
+
+    .prototyping-subtitle a {
+        color: inherit;
+        text-decoration: none;
+        text-underline-offset: 0.18em;
+    }
+
+    .prototyping-subtitle a:is(:hover, :focus-visible) {
+        text-decoration: underline;
+    }
+
+    .prototyping-description {
+        inline-size: min(75%, 90rem);
+        margin: min(2vw, 2.4rem) auto 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .prototyping-character {
+            view-transition-name: prototyping-illustration;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .prototyping-intro {
+            padding-block: 1.5rem 2.5rem;
+        }
+
+        .prototyping-cover {
+            --character-width: clamp(5.5rem, 24vw, 8rem);
+            padding-block-start: calc(var(--character-width) * 1.55);
+        }
+
+        h1 {
+            font-size: min(12vw, 4.75rem);
+        }
+
+        .prototyping-character {
+            inset-inline-start: auto;
+            inset-inline-end: 8%;
+            inline-size: var(--character-width);
+        }
+
+        .prototyping-subtitle {
+            margin-block-start: 0.8rem;
+        }
+
+        .prototyping-description {
+            inline-size: min(88%, 34rem);
+            margin-block-start: 1.75rem;
+            text-wrap: pretty;
+        }
+    }
+</style>

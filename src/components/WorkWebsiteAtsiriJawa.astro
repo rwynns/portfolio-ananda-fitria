@@ -1,0 +1,31 @@
+---
+import homepage from '../assets/images/work-section/web-aj/01-homepage.jpg';
+import activities from '../assets/images/work-section/web-aj/02-recommended-activities.jpg';
+import packages from '../assets/images/work-section/web-aj/03-full-day-packages.jpg';
+import area from '../assets/images/work-section/web-aj/04-atsiri-jawa-area.jpg';
+import reservations from '../assets/images/work-section/web-aj/05-reservations.jpg';
+import building from '../assets/images/work-section/ig-aj/main-trimmed.png';
+import AtsiriJawaLogo from '../assets/images/work-section/logo-aj.svg';
+import WorkShowcaseGallery from './WorkShowcaseGallery.astro';
+
+const slides = [
+	{ image: homepage, label: 'Homepage', alt: 'Atsiri Jawa homepage with a green navigation bar and a photo of its terrace' },
+	{ image: activities, label: 'Activities', alt: 'Recommended Activities section with three activity cards and booking buttons' },
+	{ image: packages, label: 'Packages', alt: 'Full Day Packages section featuring Flow & Restore and Gather & Blend' },
+	{ image: area, label: 'Area', alt: 'Atsiri Jawa Area gallery showing the garden path at Laras Arum' },
+	{ image: reservations, label: 'Reservations', alt: 'Ready to Give Yourself a Whole Day? banner with a pool backdrop and reservation links for WhatsApp and maps' },
+];
+---
+
+<WorkShowcaseGallery
+	id="website-atsiri-jawa"
+	website="https://atsirijawa.co.id/"
+	accent="#22543d"
+	description="Designed the visual layout and website elements for Atsiri Jawa, translating the brand’s identity into a cohesive digital experience. Focused on creating an engaging, user-friendly interface while maintaining visual consistency across the website."
+	building={{ image: building, alt: 'Architectural sketch of the Atsiri Jawa entrance and surrounding trees' }}
+	slides={slides}
+	compactIllustration
+	bleedIllustration
+>
+	<AtsiriJawaLogo slot="logo" role="img" aria-label="Atsiri Jawa" />
+</WorkShowcaseGallery>

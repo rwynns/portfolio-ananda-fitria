@@ -1,0 +1,70 @@
+<section
+	id="rosa-sculpt-process"
+	aria-label="Rosa Campaign sculpting process"
+	data-work-background="#ffffff"
+	data-work-accent="#000000"
+>
+	<video
+		aria-label="Time-lapse of concept sketches for the Rosa perfume display"
+		width="1552"
+		height="1084"
+		loop
+		muted
+		playsinline
+		preload="none"
+		poster="/assets/videos/rosa-sculpt-process-poster.webp"
+	>
+		<source src="/assets/videos/rosa-sculpt-process-web.mp4" type="video/mp4" />
+		<a href="/assets/videos/rosa-sculpt-process-web.mp4">Download the Rosa sculpting process video</a>
+	</video>
+</section>
+
+<script>
+	const video = document.querySelector<HTMLVideoElement>('#rosa-sculpt-process video');
+
+	if (video) {
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const visibleThreshold = 0.25;
+		let inView = false;
+
+		const updatePlayback = () => {
+			if (inView && !reducedMotion.matches) {
+				void video.play().catch(() => {});
+			} else {
+				video.pause();
+			}
+		};
+
+		new IntersectionObserver(([entry]) => {
+			const isVisible = entry.intersectionRatio >= visibleThreshold;
+			if (isVisible === inView) return;
+			inView = isVisible;
+			updatePlayback();
+		}, { threshold: visibleThreshold }).observe(video);
+
+		reducedMotion.addEventListener('change', updatePlayback);
+	}
+</script>
+
+<style>
+	section {
+		--section-padding: clamp(1.25rem, 4svh, 3rem);
+		box-sizing: border-box;
+		display: grid;
+		place-items: center;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding: var(--section-padding) 4%;
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+	}
+
+	video {
+		display: block;
+		inline-size: min(
+			100%,
+			86rem,
+			calc((100svh - var(--portfolio-nav-height) - 2 * var(--section-padding)) * 1552 / 1084)
+		);
+		block-size: auto;
+	}
+</style>

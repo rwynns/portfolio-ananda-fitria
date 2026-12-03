@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	id: string;
+	title: string;
+	description: string;
+	mockup: ImageMetadata;
+	mockupAlt: string;
+	detailsUrl: string;
+	detailsLabel: string;
+	variant?: 'package' | 'glamping' | 'wedding';
+}
+
+const { id, title, description, mockup, mockupAlt, detailsUrl, detailsLabel, variant = 'package' } = Astro.props;
+const { background, accent, mockupWidth } = {
+	package: { background: '#dedede', accent: '#000', mockupWidth: 64 },
+	glamping: { background: '#e4d5cb', accent: '#8b3419', mockupWidth: 79 },
+	wedding: { background: '#c3cac1', accent: '#22543d', mockupWidth: 57.4 },
+}[variant];
+---
+
+<section
+	id={id}
+	class={variant}
+	aria-labelledby={`${id}-title`}
+	data-work-background={background}
+	data-work-accent={accent}
+	style={`--showcase-background: ${background}; --showcase-accent: ${accent}; --mockup-width: ${mockupWidth}%`}
+>
+	<div class="package-copy">
+		<h3 id={`${id}-title`}>{title}</h3>
+		<p>{description}</p>
+	</div>
+
+	<Image
+		class="package-mockup"
+		src={mockup}
+		alt={mockupAlt}
+		width={1280}
+		widths={[480, 768, 1024, 1280, 1600, 1920]}
+		sizes={`(max-width: 700px) 100vw, (max-width: 1100px) ${Math.round(mockupWidth * 0.91)}vw, ${mockupWidth}vw`}
+	/>
+
+	<a
+		class="package-details"
+		href={detailsUrl}
+		target="_blank"
+		rel="noopener"
+	>{detailsLabel}</a>
+</section>
+
+<style>
+	section {
+		position: relative;
+		isolation: isolate;
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: 60% minmax(0, 1fr);
+		grid-template-rows: 1fr auto;
+		row-gap: 2rem;
+		min-block-size: max(calc(100svh - var(--portfolio-nav-height)), 46.4vw);
+		padding-block: clamp(3rem, 10.4vw, 12.5rem) clamp(2.5rem, 6.35vw, 8rem);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: var(--showcase-background);
+		color: var(--showcase-accent);
+		font-size: clamp(1rem, 1.35vw, 1.75rem);
+		line-height: 1.24;
+	}
+
+	.glamping,
+	.wedding {
+		overflow: clip;
+	}
+
+	.glamping {
+		padding-block: clamp(3rem, 7vw, 8.4rem) clamp(3rem, 9.8vw, 11.75rem);
+	}
+
+	.glamping p {
+		font-weight: 600;
+	}
+
+	.wedding {
+		padding-block: clamp(3rem, 9.5vw, 11.5rem) clamp(2.5rem, 7.2vw, 8.75rem);
+	}
+
+	.wedding h3 {
+		max-inline-size: 15em;
+	}
+
+	.package-copy,
+	.package-details {
+		grid-column: 2;
+		margin-inline-end: 15%;
+	}
+
+	h3 {
+		margin: 0 0 0.7em;
+		font-size: clamp(1.5rem, 1.875vw, 2.5rem);
+		line-height: 1.1;
+	}
+
+	p {
+		margin: 0;
+		line-height: 1.45;
+	}
+
+	.package-mockup {
+		position: absolute;
+		z-index: -1;
+		inset-block-end: 0;
+		inset-inline-start: 0;
+		display: block;
+		inline-size: var(--mockup-width);
+		block-size: auto;
+	}
+
+	.package-details {
+		position: relative;
+		justify-self: start;
+		display: inline-block;
+		padding: 0.82em 0.78em;
+		color: inherit;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.package-details::before {
+		position: absolute;
+		inset: 0;
+		background: currentColor;
+		mask: url('../assets/images/work-section/marketing-tools/details-link-border.png') center / 100% 100% no-repeat;
+		pointer-events: none;
+		content: '';
+	}
+
+	.package-details:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.package-details:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
+	}
+
+	@media (min-width: 701px) and (max-width: 1100px) {
+		section,
+		.glamping,
+		.wedding {
+			grid-template-columns: 55% minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			align-content: center;
+			row-gap: clamp(1.5rem, 3vw, 2rem);
+			padding-block: 3rem;
+		}
+
+		.package-copy,
+		.package-details {
+			margin-inline-end: 12%;
+		}
+
+		.package-mockup {
+			inset-block: 50% auto;
+			inline-size: calc(var(--mockup-width) * 0.91);
+			translate: 0 -50%;
+		}
+	}
+
+	@media (max-width: 700px) {
+		section,
+		.glamping,
+		.wedding {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto;
+			align-content: center;
+			row-gap: 1rem;
+			min-block-size: calc(100svh - var(--portfolio-nav-height));
+			padding-block: 2.5rem;
+		}
+
+		.package-copy,
+		.package-details {
+			grid-column: 1;
+			margin-inline: 6%;
+		}
+
+		.package-mockup {
+			position: static;
+			inline-size: 100%;
+		}
+	}
+</style>

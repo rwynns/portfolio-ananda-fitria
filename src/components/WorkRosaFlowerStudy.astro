@@ -1,0 +1,219 @@
+---
+import { Image } from 'astro:assets';
+import rosaFlowerAngle from '../assets/images/work-section/marketing-tools/rosa-campaign/rosa-flower-1.png';
+import rosaFlowerProfile from '../assets/images/work-section/marketing-tools/rosa-campaign/rosa-flower-2.png';
+import rumahAtsiri from '../assets/images/work-section/logo-rai.svg';
+---
+
+<section
+	id="rosa-flower-study"
+	aria-labelledby="rosa-flower-study-title"
+	data-work-background="rgb(255 240 238)"
+	data-work-accent="#000000"
+>
+	<div class="flower-board">
+		<div class="flower-intro">
+			<h2 id="rosa-flower-study-title" class="visually-hidden">Rosa Flower Study</h2>
+			<p>
+				Developed a 3D concept for an oversized floral installation, focusing on exploring how the flower could stand
+				independently using its petals as the primary supporting structure. Experimented with petal shapes, positioning,
+				and structural balance to achieve a stable form while maintaining the flower’s visual appearance. The concept
+				was developed using Nomad Sculpt to explore its structural possibilities before physical production.
+			</p>
+			<Image class="flower-logo" src={rumahAtsiri} alt="Rumah Atsiri Indonesia" />
+		</div>
+
+		<figure class="flower-video" aria-label="Rotating 3D view of the oversized rose sculpture">
+			<video
+				class="flower-animation"
+				aria-label="Looping view of the pink flower sculpture on its display base"
+				width="1920"
+				height="1342"
+				autoplay
+				loop
+				muted
+				playsinline
+				preload="metadata"
+				poster="/assets/videos/rosa-flower-poster.webp"
+			>
+				<source src="/assets/videos/rosa-flower-web.mp4" type="video/mp4" />
+				Your browser does not support embedded video.
+			</video>
+		</figure>
+
+		<figure class="flower-angle">
+			<Image
+				class="flower-image"
+				src={rosaFlowerAngle}
+				alt="Angled 3D study of the pink rose sculpture on a narrow display base"
+				width={1665}
+				widths={[240, 360, 480, 640, 800, 1200, 1665]}
+				sizes="(max-width: 700px) 70vw, (max-width: 1000px) 28vw, min(30vw, 30rem)"
+			/>
+		</figure>
+
+		<figure class="flower-profile">
+			<Image
+				class="flower-image"
+				src={rosaFlowerProfile}
+				alt="Side view of the layered pink rose sculpture on a square pedestal"
+				width={2253}
+				widths={[320, 480, 640, 800, 1200, 1600, 2253]}
+				sizes="(max-width: 700px) 92vw, (max-width: 1000px) 42vw, min(42vw, 42rem)"
+			/>
+		</figure>
+	</div>
+</section>
+
+<style>
+	section {
+		--flower-background: rgb(255 240 238);
+		box-sizing: border-box;
+		display: grid;
+		place-items: center;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 5.5vw, 7rem);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: var(--flower-background);
+		color: #000;
+	}
+
+	.flower-board {
+		box-sizing: border-box;
+		display: grid;
+		grid-template-areas:
+			'angle intro'
+			'profile video';
+		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+		grid-template-rows: minmax(12rem, 0.8fr) minmax(14rem, 1.2fr);
+		align-items: center;
+		column-gap: clamp(2rem, 5vw, 6rem);
+		row-gap: clamp(1.5rem, 2.7vw, 3rem);
+		inline-size: min(100%, 100rem);
+		min-block-size: clamp(34rem, 70svh, 48rem);
+	}
+
+	figure {
+		margin: 0;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.flower-intro {
+		grid-area: intro;
+		align-self: start;
+		max-inline-size: 58rem;
+		font: 400 clamp(1rem, 1.2vw, 1.45rem) / 1.22 'Suisse Intl', sans-serif;
+	}
+
+	.flower-intro p {
+		margin: 0;
+		text-wrap: pretty;
+	}
+
+	.flower-logo {
+		display: block;
+		inline-size: clamp(4.5rem, 6.4vw, 8rem);
+		block-size: auto;
+		margin-block-start: clamp(1.5rem, 2.8vw, 2.5rem);
+	}
+
+	.flower-angle {
+		grid-area: angle;
+		inline-size: 68%;
+		justify-self: start;
+		margin-inline-start: 9%;
+	}
+
+	.flower-profile {
+		grid-area: profile;
+		inline-size: 100%;
+		justify-self: start;
+		align-self: end;
+	}
+
+	.flower-image {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+	}
+
+	.flower-video {
+		grid-area: video;
+		inline-size: 64%;
+		aspect-ratio: 4 / 3;
+		justify-self: center;
+		align-self: center;
+		overflow: hidden;
+	}
+
+	.flower-animation {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	@media (max-width: 1000px) {
+		.flower-board {
+			grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+			column-gap: clamp(1.5rem, 4vw, 3rem);
+		}
+
+		.flower-video {
+			inline-size: 73%;
+		}
+	}
+
+	@media (max-width: 700px) {
+		section {
+			min-block-size: auto;
+			padding: 2.5rem 1.25rem 3.5rem;
+		}
+
+		.flower-board {
+			grid-template-areas:
+				'intro'
+				'video'
+				'angle'
+				'profile';
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto;
+			row-gap: 1.5rem;
+			min-block-size: auto;
+		}
+
+		.flower-intro {
+			font-size: clamp(1rem, 4.2vw, 1.2rem);
+		}
+
+		.flower-logo {
+			margin-block-start: 1.25rem;
+		}
+
+		.flower-video {
+			inline-size: min(93%, 34rem);
+		}
+
+		.flower-angle {
+			inline-size: min(72%, 25rem);
+			margin-inline-start: 5%;
+		}
+
+		.flower-profile {
+			inline-size: min(100%, 38rem);
+			justify-self: center;
+		}
+	}
+</style>

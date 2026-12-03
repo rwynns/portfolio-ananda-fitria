@@ -1,0 +1,60 @@
+---
+import "../styles/fonts.css";
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
+
+<style is:global>
+    :root {
+        --portfolio-red: #d72525;
+        --portfolio-nav-height: clamp(4.75rem, 6.5vw, 6rem);
+    }
+
+    body {
+        margin: 0;
+    }
+
+    @media (max-width: 700px) {
+        :root {
+            --portfolio-nav-height: 6.75rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+            navigation: auto;
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 260ms;
+        }
+
+        ::view-transition-group(work-illustration),
+        ::view-transition-group(make-illustration),
+        ::view-transition-group(play-illustration),
+        ::view-transition-group(prototyping-illustration) {
+            animation-duration: 420ms;
+            animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    }
+</style>

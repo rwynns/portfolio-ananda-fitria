@@ -1,0 +1,117 @@
+---
+import { Image } from "astro:assets";
+import sketches from "../assets/images/prototyping-section/kala-1.png";
+import processPhotos from "../assets/images/prototyping-section/kala-2.png";
+
+const background = "#f7f5ea";
+---
+
+<section
+    id="kala-design"
+    aria-labelledby="kala-design-title"
+    data-work-background={background}
+    style={`--kala-background: ${background}`}
+>
+    <div class="kala-layout">
+        <Image
+            class="kala-sketches"
+            src={sketches}
+            alt="KALA concept sketches showing the watch face, case, strap, and recycled plastic colours"
+            width={972}
+            widths={[400, 640, 972, 1440, 1944]}
+            sizes="(max-width: 700px) min(88vw, 36rem), min(50.5vw, 60.75rem)"
+        />
+        <div class="kala-details">
+            <div class="kala-copy">
+                <h3 id="kala-design-title">KALA</h3>
+                <p>
+                    is a watch design project that combines <strong>recycled plastic
+                    shopping bags and bamboo</strong> to create a functional and
+                    contemporary timepiece. <span>In collaboration with Saung Angklung Udjo</span>,
+                    the project explores the potential of repurposing plastic waste into new
+                    product materials while incorporating bamboo as a natural material. The
+                    design process focuses on material exploration, product development, and
+                    balancing aesthetics, functionality, and sustainability.
+                </p>
+            </div>
+            <Image
+                class="kala-process"
+                src={processPhotos}
+                alt="Five process photos showing recycled plastic, fabrication, watch assembly, bamboo parts, and finished watches"
+                width={803}
+                widths={[320, 480, 640, 803, 1200, 1606]}
+                sizes="(max-width: 700px) min(88vw, 36rem), min(42vw, 50.2rem)"
+            />
+        </div>
+    </div>
+</section>
+
+<style>
+    section {
+        box-sizing: border-box;
+        display: grid;
+        align-content: center;
+        min-block-size: calc(100svh - var(--portfolio-nav-height));
+        padding: 1.5rem 3.65% clamp(3rem, 11.25svh, 8rem) 1.9%;
+        scroll-margin-block-start: var(--portfolio-nav-height);
+        background: var(--kala-background);
+        color: #000;
+        font: 400 clamp(1rem, 1.32vw, 1.5875rem) / 1.25 "Suisse Intl", sans-serif;
+    }
+
+    .kala-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 970fr) minmax(0, 803fr);
+        align-items: start;
+        gap: min(2.15vw, 2.6rem);
+        inline-size: min(100%, 113.5rem);
+        margin-inline: auto;
+    }
+
+    .kala-sketches,
+    .kala-process {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+    }
+
+    .kala-copy {
+        padding-inline-start: min(0.83vw, 1rem);
+    }
+
+    h3 {
+        display: inline;
+        margin: 0 0.08em 0 0;
+        font: 400 clamp(3rem, 4.45vw, 5.34rem) / 0.9 "I Eat Crayons", cursive;
+    }
+
+    p {
+        display: inline;
+        margin: 0;
+    }
+
+    .kala-copy span {
+        text-decoration: underline;
+        text-underline-offset: 0.1em;
+    }
+
+    .kala-process {
+        margin-block-start: clamp(1.5rem, 3.3vw, 4rem);
+    }
+
+    @media (max-width: 700px) {
+        section {
+            padding: 2rem 6% 3rem;
+        }
+
+        .kala-layout {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+            inline-size: min(100%, 36rem);
+        }
+
+        .kala-copy {
+            padding-inline-start: 0;
+        }
+    }
+</style>
