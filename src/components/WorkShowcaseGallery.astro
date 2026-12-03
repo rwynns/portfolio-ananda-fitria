@@ -69,7 +69,12 @@ const Heading = website ? 'h2' : 'h3';
 
 					return (
 						<li>
-							<Artwork href={href} aria-label={href ? `View ${label ?? alt} on Instagram` : undefined}>
+							<Artwork
+								href={href}
+								target={href ? '_blank' : undefined}
+								rel={href ? 'noopener' : undefined}
+								aria-label={href ? `View ${label ?? alt} on Instagram (opens in a new tab)` : undefined}
+							>
 								<Image
 									src={image}
 									alt={alt}
