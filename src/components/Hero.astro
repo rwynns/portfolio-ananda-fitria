@@ -3,13 +3,17 @@
 	<a class="explore-link" href="#table-of-contents">Explore Selected Work</a>
 
 	<div class="artwork">
-		<img
-			src="/assets/gifs/hero.gif"
-			alt=""
-			width="2388"
-			height="1668"
-			fetchpriority="high"
-		/>
+		<video
+			width="2400"
+			height="1676"
+			autoplay
+			loop
+			muted
+			playsinline
+			aria-hidden="true"
+		>
+			<source src="/assets/videos/cover-hero.MP4" type="video/mp4" />
+		</video>
 	</div>
 
 	<p class="credit">
@@ -76,14 +80,15 @@
 	}
 
 	.artwork {
+		--artwork-ratio: 2400 / 1676;
 		position: absolute;
 		z-index: -1;
 		inset-block-end: 0;
 		inset-inline-start: 0;
-		width: min(70%, calc(90dvh * 2388 / 1668));
+		width: min(70%, calc(90dvh * var(--artwork-ratio)));
 	}
 
-	.artwork img {
+	.artwork video {
 		display: block;
 		width: 100%;
 		height: auto;
@@ -127,12 +132,12 @@
 			container-type: size;
 		}
 
-		.artwork img {
+		.artwork video {
 			position: absolute;
 			inset-block-end: 0;
 			inset-inline-start: 50%;
-			width: min(155%, calc(100cqh * 2388 / 1668));
-			/* Center the visible drawing inside the GIF's transparent canvas. */
+			width: min(155%, calc(100cqh * var(--artwork-ratio)));
+			/* Center the visible drawing within the video frame. */
 			transform: translateX(-27.6%);
 		}
 
