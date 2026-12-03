@@ -1,96 +1,111 @@
 ---
 import { Image } from 'astro:assets';
 import illustration from '../assets/images/contact-illustration.webp';
-import ChapterNavigation from './ChapterNavigation.astro';
 import ContactLinks from './ContactLinks.astro';
-
-const accent = '#a3262b';
-const background = '#c5e0e2';
 ---
 
-<footer id="contact" aria-labelledby="closing-title" data-work-accent={accent} data-work-background={background} style={{ '--closing-accent': accent, '--closing-background': background }}>
+<footer id="contact" aria-labelledby="closing-title" data-work-accent="#d72525" data-work-background="#ffffff">
 	<div class="closing-copy">
 		<h2 id="closing-title">Thank for looking</h2>
 		<p>Let's make something good together.</p>
 		<h3>Contact Info</h3>
 		<ContactLinks />
-		<div class="closing-navigation"><ChapterNavigation /></div>
 	</div>
-	<Image
-		class="illustration"
-		src={illustration}
-		alt=""
-		widths={[320, 520, 760, 960, 1120]}
-		sizes="(max-width: 700px) min(72vw, 22rem), min(44vw, 40rem)"
-	/>
+	<div class="closing-art">
+		<Image
+			src={illustration}
+			alt=""
+			widths={[320, 520, 760, 960, 1120]}
+			sizes="(max-width: 760px) min(75vw, 22rem), min(42vw, 55rem)"
+		/>
+	</div>
 </footer>
 
 <style>
 	footer {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
-		min-block-size: calc(100svh - var(--portfolio-nav-height));
-		padding-inline-start: clamp(1.25rem, 5.5vw, 7rem);
-		scroll-margin-block-start: var(--portfolio-nav-height);
-		background-color: var(--closing-background);
-		background-image:
-			linear-gradient(90deg, #ffffffc7 0 7%, transparent 7% 53%, #72adb326 53% 100%),
-			linear-gradient(#ffffffb3 0 10%, #f9ffff55 10% 51%, transparent 51% 100%);
-		background-size: clamp(3.5rem, 7.7vw, 9.25rem) 100%, 100% clamp(2.3rem, 4.25vw, 5rem);
-		color: var(--closing-accent);
+		--closing-height: calc(100svh - var(--portfolio-nav-height));
 		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 43%);
+		min-block-size: var(--closing-height);
+		padding-inline-start: clamp(1.25rem, 5.2vw, 7rem);
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		background: #fff;
+		color: var(--portfolio-red);
 	}
 
 	.closing-copy {
 		align-self: end;
 		container-type: inline-size;
-		padding: 3rem 1.25rem clamp(3rem, 12svh, 9rem) 0;
+		inline-size: min(100%, 44rem);
+		padding-block: 3rem clamp(3rem, 12.8svh, 9rem);
 		font: 400 1rem / 1.4 'Suisse Intl', sans-serif;
 	}
 
 	h2 {
 		margin: 0;
-		font: 400 clamp(2.75rem, 5.9vw, 7.5rem) / 1.06 'I Eat Crayons', cursive;
+		font: 400 clamp(2.75rem, 5.65vw, 6.8rem) / 1.06 'I Eat Crayons', cursive;
+	}
+
+	p,
+	h3 {
+		padding-inline-start: clamp(0rem, 0.85vw, 1rem);
 	}
 
 	p {
 		margin: 0.55rem 0 0;
-		font-size: clamp(1.0625rem, 1.45vw, 1.75rem);
+		font-size: clamp(1.0625rem, 1.85vw, 2.25rem);
 		font-weight: 700;
 	}
 
 	h3 {
-		margin: clamp(1.5rem, 3vw, 3rem) 0 0.35em;
-		font-size: inherit;
+		margin: clamp(1.75rem, 4.35vw, 5.2rem) 0 clamp(0.45rem, 1vw, 1.2rem);
+		font-size: clamp(0.875rem, 1.25vw, 1.5rem);
 		text-transform: uppercase;
 	}
 
-	.closing-navigation {
-		margin-block-start: 0.85rem;
+	.closing-copy :global(.contacts) {
+		margin-inline-start: clamp(0rem, 0.85vw, 1rem);
 	}
 
-	.illustration {
+	.closing-art {
 		align-self: end;
 		justify-self: end;
-		inline-size: min(100%, 40rem);
-		block-size: auto;
-		max-block-size: calc(100svh - var(--portfolio-nav-height) - 1rem);
-		object-fit: contain;
-		object-position: bottom right;
+		inline-size: min(100%, 55rem, calc((var(--closing-height) - 2rem) * 0.88));
+		max-block-size: calc(var(--closing-height) - clamp(1.25rem, 2.9vw, 3.5rem));
+		overflow: hidden;
 	}
 
-	@media (max-width: 700px) {
+	.closing-art img {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		/* The spark sits apart from the portrait in the source illustration. */
+		clip-path: polygon(0 0, 70% 0, 70% 35%, 100% 35%, 100% 100%, 0 100%);
+	}
+
+	@media (max-width: 760px) {
 		footer {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.closing-copy {
+			box-sizing: border-box;
 			align-self: start;
-			padding-block: clamp(1.75rem, 4svh, 3rem) 0.75rem;
+			padding: clamp(2rem, 6svh, 3rem) 1.25rem 1rem 0;
 		}
 
-		.illustration {
-			inline-size: min(72vw, 22rem);
+		p,
+		h3 {
+			padding-inline-start: 0;
+		}
+
+		.closing-copy :global(.contacts) {
+			margin-inline-start: 0;
+		}
+
+		.closing-art {
+			inline-size: min(75vw, 22rem);
 			max-block-size: none;
 		}
 	}
