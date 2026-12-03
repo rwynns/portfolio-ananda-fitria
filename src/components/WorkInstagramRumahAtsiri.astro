@@ -10,18 +10,49 @@ import RumahAtsiriLogo from '../assets/images/work-section/logo-rai.svg';
 import WorkShowcaseGallery from './WorkShowcaseGallery.astro';
 
 const posts = [
-	{ image: community, alt: 'Community Activities in Rumah Atsiri cover showing a group on a garden path' },
-	{ image: recap, alt: 'Kilas Balik Atsiri 2025 cover with a collage of the year’s work' },
-	{ image: impactReport, alt: 'Rumah Atsiri Impact Report 2024 cover overlooking the gardens' },
-	{ image: archive, alt: 'Misi Penyelamatan Ingatan cover featuring archival photographs and documents' },
-	{ image: menu, alt: 'Cita Rasa Atsiri menu cover with a rice dish topped with a fried egg' },
-	{ image: aromates, alt: 'Aromates Influence Banda Neira cover with two people among the plants' },
+	{
+		image: community,
+		label: 'Community Activities in Rumah Atsiri',
+		alt: 'Community Activities in Rumah Atsiri cover showing a group on a garden path',
+		href: 'https://www.instagram.com/p/DSSCztbj0r4/?img_index=1',
+	},
+	{
+		image: recap,
+		label: 'Kilas Balik Atsiri 2025',
+		alt: 'Kilas Balik Atsiri 2025 cover with a collage of the year’s work',
+		href: 'https://www.instagram.com/p/DS7WxWMD_oq/?img_index=1',
+	},
+	{
+		image: impactReport,
+		label: 'Rumah Atsiri Impact Report 2024',
+		alt: 'Rumah Atsiri Impact Report 2024 cover overlooking the gardens',
+		href: 'https://www.instagram.com/p/DRrcJxEDxEK/?img_index=1',
+	},
+	{
+		image: archive,
+		label: 'Misi Penyelamatan Ingatan',
+		alt: 'Misi Penyelamatan Ingatan cover featuring archival photographs and documents',
+		href: 'https://www.instagram.com/p/DTh3I2yj5sr/?img_index=1',
+	},
+	{
+		image: menu,
+		label: 'Cita Rasa Atsiri',
+		alt: 'Cita Rasa Atsiri menu cover with a rice dish topped with a fried egg',
+		href: 'https://www.instagram.com/p/DQtrKw-j5Bd/?img_index=1',
+	},
+	{
+		image: aromates,
+		label: 'Aromates Influence Banda Neira',
+		alt: 'Aromates Influence Banda Neira cover with two people among the plants',
+		href: 'https://www.instagram.com/p/DVLcYV1D7yy/?img_index=1',
+	},
 ];
 ---
 
 <WorkShowcaseGallery
 	id="instagram-rumah-atsiri"
 	handle="@rumahatsiri"
+	profileUrl="https://www.instagram.com/rumahatsiri/"
 	accent="#af4424"
 	description="During my first three months, I created visual content for Rumah Atsiri Indonesia’s Instagram, supporting brand communication and social media engagement."
 	building={{ image: building, alt: 'Hand-drawn illustration of the Rumah Atsiri Indonesia building and its visitors' }}

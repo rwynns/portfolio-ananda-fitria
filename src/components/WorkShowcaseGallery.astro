@@ -23,11 +23,11 @@ interface Showcase {
 }
 
 type Props = Showcase & (
-	| { handle: string; website?: never }
-	| { website: string; handle?: never }
+	| { handle: string; profileUrl?: string; website?: never }
+	| { website: string; handle?: never; profileUrl?: never }
 );
 
-const { id, handle, website, accent, description, building, slides, compactIllustration = false, bleedIllustration = false } = Astro.props;
+const { id, handle, profileUrl, website, accent, description, building, slides, compactIllustration = false, bleedIllustration = false } = Astro.props;
 const websiteHost = website ? new URL(website).hostname : undefined;
 const trackId = `${id}-${website ? 'screenshots' : 'posts'}`;
 const galleryLabel = website ? `Website ${websiteHost} screenshots` : `Selected posts from ${handle}`;
@@ -38,30 +38,38 @@ const Heading = website ? 'h2' : 'h3';
 <section id={id} class:list={{ 'website-showcase': website, 'showcase-bleed': bleedIllustration }} aria-labelledby={`${id}-title`} data-work-accent={accent} style={{ '--work-section-accent': accent }}>
 	<div class="showcase-layout">
 		<div class="showcase-intro">
-			<Heading class="showcase-title" id={`${id}-title`}>
-				{website ? <>Website <a class="website-link" href={website}>{websiteHost}</a></> : `Instagram ${handle}`}
-			</Heading>
-			<p>{description}</p>
+			<div class="showcase-copy">
+				<Heading class="showcase-title" id={`${id}-title`}>
+					{website ? (
+						<>Website <a href={website}>{websiteHost}</a></>
+					) : (
+						<>Instagram {profileUrl ? <a href={profileUrl}>{handle}</a> : handle}</>
+					)}
+				</Heading>
+				<p>{description}</p>
+			</div>
 
-			<div class="brand-logo"><slot name="logo" /></div>
-			<Image
-				class:list={['building', { 'building-compact': compactIllustration }]}
-				src={building.image}
-				alt={building.alt}
-				width={800}
-				widths={[360, 540, 800, 1200]}
-				sizes="(max-width: 760px) min(88vw, 32rem), min(38vw, 48rem)"
-			/>
+			<div class="showcase-brand">
+				<div class="brand-logo"><slot name="logo" /></div>
+				<Image
+					class:list={['building', { 'building-compact': compactIllustration }]}
+					src={building.image}
+					alt={building.alt}
+					width={800}
+					widths={[360, 540, 800, 1200]}
+					sizes="(max-width: 760px) min(88vw, 32rem), min(38vw, 48rem)"
+				/>
+			</div>
 		</div>
 
 		<div class:list={['showcase-carousel', { 'website-carousel': website }]} data-showcase-carousel>
 			<ul id={trackId} class="showcase-track" role="list" aria-label={galleryLabel} tabindex="0">
-				{slides.map(({ image, alt, href }) => {
+				{slides.map(({ image, alt, href, label }) => {
 					const Artwork = href ? 'a' : 'div';
 
 					return (
 						<li>
-							<Artwork href={href} aria-label={href ? `${alt}. View post on Instagram` : undefined}>
+							<Artwork href={href} aria-label={href ? `View ${label ?? alt} on Instagram` : undefined}>
 								<Image
 									src={image}
 									alt={alt}
@@ -69,6 +77,11 @@ const Heading = website ? 'h2' : 'h3';
 									widths={website ? [400, 560, 720, 1000, 1424] : [320, 420, 540, 700]}
 									sizes={website ? '(max-width: 760px) 89vw, min(45vw, 48rem)' : '(max-width: 760px) min(77vw, 26rem), min(35vw, 33rem, 52svh)'}
 								/>
+								{href && (
+									<svg class="post-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+										<path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+									</svg>
+								)}
 							</Artwork>
 						</li>
 					);
@@ -207,9 +220,14 @@ const Heading = website ? 'h2' : 'h3';
 		margin: 1.5em 0 0;
 	}
 
-	.website-link {
+	.showcase-title a {
 		color: inherit;
 		text-underline-offset: 0.2em;
+	}
+
+	#instagram-rumah-atsiri .showcase-copy p {
+		margin-block-start: 0.85em;
+		line-height: 1.45;
 	}
 
 	.brand-logo {
@@ -317,12 +335,41 @@ const Heading = website ? 'h2' : 'h3';
 	}
 
 	.showcase-track a {
+		position: relative;
 		display: block;
 	}
 
 	.showcase-track a:focus-visible {
 		outline: 3px solid #fff;
 		outline-offset: -5px;
+	}
+
+	.post-link-icon {
+		position: absolute;
+		inset-block-start: 0.75rem;
+		inset-inline-end: 0.75rem;
+		box-sizing: content-box;
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+		padding: 0.55rem;
+		background: #fff;
+		color: var(--work-section-accent);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	@media (hover: hover) {
+		#instagram-rumah-atsiri .showcase-track a:hover img {
+			filter: brightness(0.88);
+		}
+
+		.showcase-track a:hover .post-link-icon {
+			opacity: 1;
+		}
+	}
+
+	.showcase-track a:focus-visible .post-link-icon {
+		opacity: 1;
 	}
 
 	.showcase-track img {
@@ -434,6 +481,18 @@ const Heading = website ? 'h2' : 'h3';
 
 		.building {
 			max-inline-size: 32rem;
+		}
+
+		#instagram-rumah-atsiri .showcase-layout {
+			gap: 1.35rem;
+		}
+
+		#instagram-rumah-atsiri .showcase-intro {
+			display: contents;
+		}
+
+		#instagram-rumah-atsiri .showcase-brand {
+			grid-row: 3;
 		}
 	}
 </style>
