@@ -1,122 +1,17 @@
 ---
-import { Image } from 'astro:assets';
+import WorkProjectCover from './WorkProjectCover.astro';
 import character from '../assets/images/work-section/char-marketing.png';
-import atsiriJawa from '../assets/images/work-section/logo-aj.svg';
-import atsiriGlamping from '../assets/images/work-section/logo-glamping.svg';
-import rumahAtsiri from '../assets/images/work-section/logo-rai.svg';
 ---
 
-<section id="marketing-tools" aria-labelledby="marketing-tools-title">
-	<header>
-		<h2 id="marketing-tools-title">Marketing Tools</h2>
-		<p class="accounts">
-			<span>@rumahatsiri</span>
-			<span aria-hidden="true">|</span>
-			<span>@atsirijawa</span>
-			<span aria-hidden="true">|</span>
-			<span>@atsiriglamping</span>
-		</p>
-	</header>
-
-	<Image
-		class="marketing-character"
-		src={character}
-		alt=""
-		width={552}
-		widths={[280, 420, 552, 840, 1104]}
-		sizes="clamp(13.5rem, 28.75vw, 34.5rem)"
-	/>
-
-	<p class="marketing-description">
-		Designed marketing materials for Rumah Atsiri Indonesia, Atsiri Jawa, and Atsiri Glamping to support
-		brand communication, promotional activities, and customer engagement across various touchpoints.
-	</p>
-
-	<ul class="brand-logos" role="list">
-		<li><Image src={rumahAtsiri} alt="Rumah Atsiri Indonesia" /></li>
-		<li><Image src={atsiriJawa} alt="Atsiri Jawa" /></li>
-		<li><Image src={atsiriGlamping} alt="Rumah Atsiri Glamping" /></li>
-	</ul>
-</section>
-
-<style>
-	section {
-		--character-width: clamp(13.5rem, 28.75vw, 34.5rem);
-		box-sizing: border-box;
-		display: grid;
-		align-content: center;
-		justify-items: center;
-		min-block-size: calc(100svh - var(--portfolio-nav-height));
-		scroll-margin-block-start: var(--portfolio-nav-height);
-		padding: clamp(1.75rem, 4svh, 3rem) 6% clamp(2.5rem, 6svh, 4.5rem);
-		font-size: clamp(1rem, 1.35vw, 1.625rem);
-		text-align: center;
-	}
-
-	h2 {
-		margin: 0 0 0.12em;
-		font: 400 clamp(2.25rem, 4.4vw, 5.25rem) / 1.25 'I Eat Crayons', cursive;
-	}
-
-	p {
-		margin: 0;
-	}
-
-	.accounts {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.2em 0.25em;
-	}
-
-	.marketing-character {
-		display: block;
-		inline-size: var(--character-width);
-		max-inline-size: 100%;
-		block-size: auto;
-		/* The exported PNG includes transparent padding below the drawing. */
-		margin-block-end: calc(var(--character-width) * -0.14);
-	}
-
-	.marketing-description {
-		max-inline-size: 77ch;
-		text-wrap: balance;
-	}
-
-	.brand-logos {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: clamp(0.75rem, 2.75vw, 3.25rem);
-		max-inline-size: 100%;
-		margin: clamp(1.5rem, 2.65vw, 3.25rem) 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.brand-logos img {
-		display: block;
-		inline-size: auto;
-		block-size: clamp(1.35rem, 2.5vw, 3rem);
-	}
-
-	@media (max-width: 480px) {
-		h2 {
-			margin-block-end: 0.25em;
-			font-size: clamp(2.25rem, 12.5vw, 3rem);
-			line-height: 1.05;
-		}
-
-		.accounts {
-			column-gap: 0.6em;
-		}
-
-		.accounts [aria-hidden] {
-			display: none;
-		}
-
-		.marketing-description {
-			text-wrap: pretty;
-		}
-	}
-</style>
+<WorkProjectCover
+	id="marketing-tools"
+	title="Marketing Tools"
+	character={character}
+	role="Layout Designer"
+	software="Figma and Adobe Illustrator"
+	contribution="Layout development, information hierarchy, and visual composition for marketing materials"
+	output="Sales presentation materials, product brochures, package catalogs, and promotional collateral."
+>
+	Designed marketing materials for Rumah Atsiri Indonesia, Atsiri Jawa, and Atsiri Glamping to support
+	brand communication, promotional activities, and customer engagement across various touchpoints.
+</WorkProjectCover>

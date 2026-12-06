@@ -1,106 +1,19 @@
 ---
-import { Image } from 'astro:assets';
+import WorkProjectCover from './WorkProjectCover.astro';
 import character from '../assets/images/work-section/char-rosa-campaign.png';
-import rumahAtsiri from '../assets/images/work-section/logo-rai.svg';
 ---
 
-<section
+<WorkProjectCover
 	id="rosa-campaign-cover"
-	aria-labelledby="rosa-campaign-cover-title"
-	data-work-background="#ffffff"
-	data-work-accent="#000000"
+	title="Rosa Campaign"
+	character={character}
+	role="3D Design Support"
+	software="Nomad Sculpt"
+	contribution="3D concept development and installation visualization"
+	output="Two floral installation concepts"
+	rumahAtsiriOnly
 >
-	<header>
-		<h2 id="rosa-campaign-cover-title">Rosa Campaign</h2>
-		<p>3D Installation Support</p>
-	</header>
-
-	<Image
-		class="character"
-		src={character}
-		alt=""
-		width={520}
-		widths={[200, 320, 520, 780, 1040]}
-		sizes="(max-width: 700px) and (max-height: 650px) min(55vw, 17svh), (max-width: 700px) min(55vw, 25svh, 15rem), clamp(9.5rem, min(23vw, 43svh), 32.5rem)"
-		format="webp"
-	/>
-
-	<p class="description">
-		Supported the Rosa perfume campaign through 3D design development for a floral installation. Explored and
-		created digital 3D forms to help visualize the installation concept and translate the campaign’s floral
-		elements into a physical display.
-	</p>
-
-	<Image class="brand-logo" src={rumahAtsiri} alt="Rumah Atsiri Indonesia" />
-</section>
-
-<style>
-	section {
-		--character-width: clamp(9.5rem, min(23vw, 43svh), 32.5rem);
-		box-sizing: border-box;
-		display: grid;
-		align-content: center;
-		justify-items: center;
-		min-block-size: calc(100svh - var(--portfolio-nav-height));
-		padding: clamp(2rem, 4svh, 3.5rem) 6%;
-		scroll-margin-block-start: var(--portfolio-nav-height);
-		background: #fff;
-		font-size: clamp(1rem, 1.32vw, 1.55rem);
-		text-align: center;
-	}
-
-	h2 {
-		margin: 0 0 0.12em;
-		font: 400 clamp(2.25rem, 4.4vw, 5.25rem) / 1.12 'I Eat Crayons', cursive;
-	}
-
-	p {
-		margin: 0;
-	}
-
-	.character {
-		display: block;
-		inline-size: var(--character-width);
-		max-inline-size: 100%;
-		block-size: auto;
-		margin-block: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 2.5vw, 3rem);
-	}
-
-	.description {
-		max-inline-size: min(84%, 90rem);
-		text-wrap: balance;
-	}
-
-	.brand-logo {
-		display: block;
-		inline-size: clamp(4.5rem, 7vw, 8rem);
-		block-size: auto;
-		margin-block-start: clamp(1.5rem, 3vw, 3.25rem);
-	}
-
-	@media (max-width: 700px) {
-		section {
-			--character-width: min(55vw, 25svh, 15rem);
-			padding-block: clamp(1.25rem, 4svh, 2.5rem);
-		}
-
-		.description {
-			max-inline-size: 100%;
-		}
-	}
-
-	@media (max-width: 700px) and (max-height: 650px) {
-		section {
-			--character-width: min(55vw, 17svh);
-			padding-block: 0.875rem;
-		}
-
-		.character {
-			margin-block: 0.5rem 0.75rem;
-		}
-
-		.brand-logo {
-			margin-block-start: 0.75rem;
-		}
-	}
-</style>
+	Supported the Rosa perfume campaign through 3D design development for a floral installation. Explored and
+	created digital 3D forms to help visualize the installation concept and translate the campaign’s floral
+	elements into a physical display.
+</WorkProjectCover>

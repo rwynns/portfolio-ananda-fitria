@@ -1,112 +1,190 @@
 ---
 import { Image } from 'astro:assets';
-import illustration from '../assets/images/contact-illustration.webp';
+import illustration from '../assets/images/char-contact.png';
 import ContactLinks from './ContactLinks.astro';
+
+const interests = [
+	{
+		title: 'Graphic & Visual Design',
+		description: 'Brand communication, marketing materials, social media, and campaign visuals.',
+	},
+	{
+		title: 'Illustration & Pattern Design',
+		description: 'Character illustration, surface patterns, and creative visual exploration.',
+	},
+	{
+		title: '3D & Creative Production',
+		description: '3D modeling, visual concepts, creative installations, and spatial exploration.',
+	},
+];
 ---
+
+<section id="areas-of-interest" aria-labelledby="open-title" data-work-accent="#d72525" data-work-background="#ffffff">
+	<div class="interest-copy">
+		<h2 id="open-title">What I’m Open To</h2>
+		<p>I’m always excited to explore new creative opportunities, collaborate with different teams, and bring ideas to life through design.</p>
+	</div>
+
+	<div class="interest-areas">
+		<h3>Areas of Interest</h3>
+		<ul role="list">
+			{interests.map(({ title, description }) => (
+				<li>
+					<h4>{title}</h4>
+					<p>{description}</p>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
 
 <footer id="contact" aria-labelledby="closing-title" data-work-accent="#d72525" data-work-background="#ffffff">
 	<div class="closing-copy">
-		<h2 id="closing-title">Thank for looking</h2>
-		<p>Let's make something good together.</p>
-		<h3>Contact Info</h3>
-		<ContactLinks />
+		<div>
+			<h2 id="closing-title">Let’s create something worth remembering.</h2>
+			<p>Whether it’s a visual concept, a creative project, or something completely unexpected, I’d love to be part of it.</p>
+		</div>
+
+		<div class="closing-links">
+			<h3>Contact Info</h3>
+			<ContactLinks />
+		</div>
 	</div>
-	<div class="closing-art">
-		<Image
-			src={illustration}
-			alt=""
-			widths={[320, 520, 760, 960, 1120]}
-			sizes="(max-width: 760px) min(75vw, 22rem), min(42vw, 55rem)"
-		/>
-	</div>
+
+	<Image
+		class="closing-art"
+		src={illustration}
+		alt=""
+		width={960}
+		widths={[320, 520, 760, 960, 1280]}
+		sizes="(max-width: 760px) min(80vw, 24rem), 42vw"
+	/>
 </footer>
 
 <style>
+	section,
 	footer {
 		--closing-height: calc(100svh - var(--portfolio-nav-height));
 		box-sizing: border-box;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 43%);
 		min-block-size: var(--closing-height);
-		padding-inline-start: clamp(1.25rem, 5.2vw, 7rem);
 		scroll-margin-block-start: var(--portfolio-nav-height);
 		background: #fff;
 		color: var(--portfolio-red);
-	}
-
-	.closing-copy {
-		align-self: end;
-		container-type: inline-size;
-		inline-size: min(100%, 44rem);
-		padding-block: 3rem clamp(3rem, 12.8svh, 9rem);
-		font: 400 1rem / 1.4 'Suisse Intl', sans-serif;
+		font: 400 clamp(1.0625rem, 1.62vw, 2.125rem) / 1.28 'Suisse Intl', sans-serif;
 	}
 
 	h2 {
 		margin: 0;
-		font: 400 clamp(2.75rem, 5.65vw, 6.8rem) / 1.06 'I Eat Crayons', cursive;
-	}
-
-	p,
-	h3 {
-		padding-inline-start: clamp(0rem, 0.85vw, 1rem);
+		font: 400 clamp(2.75rem, 5.2vw, 6.5rem) / 1.06 'I Eat Crayons', cursive;
 	}
 
 	p {
-		margin: 0.55rem 0 0;
-		font-size: clamp(1.0625rem, 1.85vw, 2.25rem);
-		font-weight: 700;
+		margin: 0;
 	}
 
-	h3 {
-		margin: clamp(1.75rem, 4.35vw, 5.2rem) 0 clamp(0.45rem, 1vw, 1.2rem);
-		font-size: clamp(0.875rem, 1.25vw, 1.5rem);
+	section {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		gap: clamp(2.75rem, 10svh, 8rem);
+		padding: clamp(2rem, 6svh, 5rem) 6vw;
+		padding-block-end: clamp(3.5rem, 11svh, 9rem);
+		text-align: center;
+	}
+
+	.interest-copy p {
+		max-inline-size: 34em;
+		margin: 1em auto 0;
+	}
+
+	.interest-areas {
+		inline-size: min(100%, 72rem);
+	}
+
+	.interest-areas h3 {
+		margin: 0 0 clamp(1.5rem, 4vw, 3.5rem);
+		font-size: inherit;
+	}
+
+	.interest-areas ul {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.5rem, 4vw, 5rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: clamp(1rem, 1.25vw, 1.55rem);
+	}
+
+	.interest-areas h4 {
+		margin: 0;
+		font-size: inherit;
+	}
+
+	footer {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+		padding-inline-start: clamp(1.25rem, 5.2vw, 7rem);
+	}
+
+	.closing-copy {
+		display: grid;
+		align-content: center;
+		gap: clamp(3rem, 11svh, 9rem);
+		padding: clamp(2rem, 8svh, 6rem) 2rem clamp(2rem, 5svh, 5rem) 0;
+	}
+
+	.closing-copy h2 {
+		max-inline-size: 13em;
+		font-size: clamp(2.2rem, 3.5vw, 4.4rem);
+	}
+
+	.closing-copy p {
+		max-inline-size: 29em;
+		margin-block-start: 0.85em;
+	}
+
+	.closing-links {
+		container-type: inline-size;
+		max-inline-size: 34rem;
+	}
+
+	.closing-links h3 {
+		margin: 0 0 0.8em;
+		font-size: clamp(0.9375rem, 1.25vw, 1.5rem);
 		text-transform: uppercase;
 	}
 
-	.closing-copy :global(.contacts) {
-		margin-inline-start: clamp(0rem, 0.85vw, 1rem);
-	}
-
 	.closing-art {
-		align-self: end;
-		justify-self: end;
-		inline-size: min(100%, 55rem, calc((var(--closing-height) - 2rem) * 0.88));
-		max-block-size: calc(var(--closing-height) - clamp(1.25rem, 2.9vw, 3.5rem));
-		overflow: hidden;
-	}
-
-	.closing-art img {
 		display: block;
+		align-self: end;
 		inline-size: 100%;
 		block-size: auto;
-		/* The spark sits apart from the portrait in the source illustration. */
-		clip-path: polygon(0 0, 70% 0, 70% 35%, 100% 35%, 100% 100%, 0 100%);
+		max-block-size: var(--closing-height);
+		object-fit: contain;
+		object-position: right bottom;
 	}
 
 	@media (max-width: 760px) {
+		.interest-areas ul {
+			grid-template-columns: minmax(0, 1fr);
+			max-inline-size: 24rem;
+			margin-inline: auto;
+		}
+
 		footer {
 			grid-template-columns: minmax(0, 1fr);
+			padding-inline: 5vw;
 		}
 
 		.closing-copy {
-			box-sizing: border-box;
-			align-self: start;
-			padding: clamp(2rem, 6svh, 3rem) 1.25rem 1rem 0;
-		}
-
-		p,
-		h3 {
-			padding-inline-start: 0;
-		}
-
-		.closing-copy :global(.contacts) {
-			margin-inline-start: 0;
+			gap: 2.5rem;
+			padding: 2.5rem 0 1.5rem;
 		}
 
 		.closing-art {
-			inline-size: min(75vw, 22rem);
-			max-block-size: none;
+			justify-self: end;
+			inline-size: min(89%, 24rem);
 		}
 	}
 </style>

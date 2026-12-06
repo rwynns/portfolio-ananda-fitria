@@ -53,6 +53,7 @@ const { media, character, alt, caption, width } = details;
 	data-work-accent="#ffffff"
 >
 	<video
+		data-make-autoplay
 		aria-hidden="true"
 		width="1440"
 		height="1006"
@@ -75,32 +76,6 @@ const { media, character, alt, caption, width } = details;
 	<h2 class="scene-caption" id={`${scene}-caption`}>{caption}</h2>
 	{'endCaption' in details && <p class="scene-caption scene-caption-end">{details.endCaption}</p>}
 </section>
-
-<script>
-	const videos = document.querySelectorAll<HTMLVideoElement>('.make-scene video');
-	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	const visibleVideos = new Set<HTMLVideoElement>();
-
-	const updatePlayback = (video: HTMLVideoElement) => {
-		if (visibleVideos.has(video) && !reducedMotion.matches) {
-			void video.play().catch(() => {});
-		} else {
-			video.pause();
-		}
-	};
-
-	const observer = new IntersectionObserver((entries) => {
-		for (const entry of entries) {
-			const video = entry.target as HTMLVideoElement;
-			if (entry.isIntersecting) visibleVideos.add(video);
-			else visibleVideos.delete(video);
-			updatePlayback(video);
-		}
-	});
-
-	videos.forEach((video) => observer.observe(video));
-	reducedMotion.addEventListener('change', () => videos.forEach(updatePlayback));
-</script>
 
 <style>
 	section {

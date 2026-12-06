@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import ProjectCover from './ProjectCover.astro';
+import atsiriJawa from '../assets/images/work-section/logo-aj.svg';
+import atsiriGlamping from '../assets/images/work-section/logo-glamping.svg';
+import rumahAtsiri from '../assets/images/work-section/logo-rai.svg';
+
+type Props = Omit<ComponentProps<typeof ProjectCover>, 'wide' | 'background' | 'accent'> & {
+	showInstagramLabel?: boolean;
+	rumahAtsiriOnly?: boolean;
+};
+
+const { showInstagramLabel, rumahAtsiriOnly, ...project } = Astro.props;
+const isRosa = project.id === 'rosa-campaign-cover';
+---
+
+<ProjectCover
+	{...project}
+	wide={isRosa || project.id === 'marketing-tools'}
+	background={isRosa ? '#ffffff' : undefined}
+	accent={isRosa ? '#000000' : undefined}
+>
+	<slot />
+	<Fragment slot="after-description">
+		{!rumahAtsiriOnly && <div class="cover-links">
+			<p class="accounts">
+				<span>{showInstagramLabel && <><strong>Instagram</strong>{' '}</>}<a href="https://www.instagram.com/rumahatsiri/">@rumahatsiri</a></span>
+				<span aria-hidden="true">|</span>
+				<a href="https://www.instagram.com/atsirijawa">@atsirijawa</a>
+				<span aria-hidden="true">|</span>
+				<a href="https://www.instagram.com/atsiriglamping">@atsiriglamping</a>
+			</p>
+			<slot name="related-links" />
+		</div>}
+
+		<ul class="brand-logos" role="list">
+			<li><Image src={rumahAtsiri} alt="Rumah Atsiri Indonesia" /></li>
+			{!rumahAtsiriOnly && <>
+				<li><Image src={atsiriJawa} alt="Atsiri Jawa" /></li>
+				<li><Image src={atsiriGlamping} alt="Rumah Atsiri Glamping" /></li>
+			</>}
+		</ul>
+	</Fragment>
+</ProjectCover>
+
+<style>
+	.cover-links p,
+	.cover-links :global(p) {
+		margin: 0;
+	}
+
+	.accounts {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 0.3em;
+	}
+
+	.cover-links a,
+	.cover-links :global(a) {
+		color: inherit;
+		text-underline-offset: 0.15em;
+	}
+
+	.brand-logos {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.8rem clamp(0.85rem, 3vw, 4rem);
+		margin: 1.25em 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.brand-logos img {
+		display: block;
+		inline-size: auto;
+		block-size: clamp(1.55rem, 2.8vw, 3.75rem);
+	}
+</style>

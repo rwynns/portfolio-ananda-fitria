@@ -1,117 +1,20 @@
 ---
-import { Image } from 'astro:assets';
+import WorkProjectCover from './WorkProjectCover.astro';
 import character from '../assets/images/work-section/char-social-media.png';
-import atsiriJawa from '../assets/images/work-section/logo-aj.svg';
-import atsiriGlamping from '../assets/images/work-section/logo-glamping.svg';
-import rumahAtsiri from '../assets/images/work-section/logo-rai.svg';
 ---
 
-<section id="social-media" aria-labelledby="social-media-title">
-	<header>
-		<h2 id="social-media-title">Social Media</h2>
-		<p class="accounts">
-			<span>Instagram <a href="https://www.instagram.com/rumahatsiri/">@rumahatsiri</a></span>
-			<span class="account-separator" aria-hidden="true">|</span>
-			<span><a href="#instagram-atsiri-jawa">@atsirijawa</a></span>
-			<span class="account-separator" aria-hidden="true">|</span>
-			<span><a href="#instagram-atsiri-glamping">@atsiriglamping</a></span>
-		</p>
-		<p>Design UI/UX <a href="#website-atsiri-jawa">Website Atsiri Jawa</a></p>
-	</header>
+<WorkProjectCover
+	id="social-media"
+	title="Social Media"
+	character={character}
+	role="Social Media Visual Designer"
+	software="Figma"
+	contribution="Created graphic layouts and visual assets"
+	output={['Instagram feed designs', 'Promotional content']}
+	showInstagramLabel
+>
+	Creating visual content for Rumah Atsiri Indonesia, Atsiri Jawa and Atsiri Glamping,
+	adapting design approaches to different brand identities and communication needs.
 
-	<Image
-		class="social-character"
-		src={character}
-		alt=""
-		width={480}
-		widths={[240, 320, 480, 640, 960]}
-		sizes="clamp(12rem, 25vw, 29rem)"
-	/>
-
-	<p class="social-description">
-		Creating visual content for Rumah Atsiri Indonesia, Atsiri Jawa and Atsiri Glamping,
-		adapting design approaches to different brand identities and communication needs.
-	</p>
-
-	<ul class="brand-logos" role="list">
-		<li><Image src={rumahAtsiri} alt="Rumah Atsiri Indonesia" /></li>
-		<li><Image src={atsiriJawa} alt="Atsiri Jawa" /></li>
-		<li><Image src={atsiriGlamping} alt="Rumah Atsiri Glamping" /></li>
-	</ul>
-</section>
-
-<style>
-	section {
-		box-sizing: border-box;
-		display: grid;
-		align-content: center;
-		justify-items: center;
-		min-block-size: calc(100svh - var(--portfolio-nav-height));
-		scroll-margin-block-start: var(--portfolio-nav-height);
-		padding: clamp(1.75rem, 4svh, 3rem) 6% clamp(2.5rem, 6svh, 4.5rem);
-		font-size: clamp(1rem, 1.4vw, 1.65rem);
-		text-align: center;
-	}
-
-	h2 {
-		margin: 0 0 0.22em;
-		font: 400 clamp(3rem, 5vw, 6rem) / 1.1 'I Eat Crayons', cursive;
-	}
-
-	p {
-		margin: 0;
-	}
-
-	.accounts {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		column-gap: 0.3em;
-	}
-
-	header a {
-		color: inherit;
-		text-underline-offset: 0.15em;
-	}
-
-	.social-character {
-		display: block;
-		inline-size: clamp(12rem, 25vw, 29rem);
-		max-inline-size: 100%;
-		block-size: auto;
-		margin-block: clamp(1.25rem, 3.5svh, 2.5rem) clamp(1.5rem, 4.5svh, 3.5rem);
-	}
-
-	.social-description {
-		max-inline-size: 68ch;
-		text-wrap: balance;
-	}
-
-	.brand-logos {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: clamp(0.75rem, 2.75vw, 3.25rem);
-		max-inline-size: 100%;
-		margin: clamp(1.5rem, 4.25svh, 3rem) 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.brand-logos img {
-		display: block;
-		inline-size: auto;
-		block-size: clamp(1.45rem, 2.65vw, 3rem);
-	}
-
-	@media (max-width: 480px) {
-		.accounts {
-			column-gap: 0.65em;
-			margin-block-end: 0.3em;
-		}
-
-		.account-separator {
-			display: none;
-		}
-	}
-</style>
+	<p slot="related-links"><strong>Design UI/UX</strong> <a href="https://atsirijawa.co.id">Website Atsiri Jawa</a></p>
+</WorkProjectCover>

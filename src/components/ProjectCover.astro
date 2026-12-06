@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+	id: string;
+	title: string;
+	subtitle?: string;
+	character: ImageMetadata;
+	characterAlt?: string;
+	role: string;
+	software?: string;
+	contribution: string;
+	output: string | string[];
+	wide?: boolean;
+	background?: string;
+	accent?: string;
+}
+
+const { id, title, subtitle, character, characterAlt = '', role, software, contribution, output, wide, background, accent } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section
+	id={id}
+	class:list={{ wide }}
+	aria-labelledby={titleId}
+	data-work-background={background}
+	data-work-accent={accent}
+>
+	<div class="cover-copy">
+		<header>
+			<h2 id={titleId}>{title}</h2>
+			{subtitle && <p class="subtitle">{subtitle}</p>}
+		</header>
+
+		<dl class="project-details">
+			<dt>Role</dt>
+			<dd>{role}</dd>
+			{software && (
+				<>
+					<dt>Software</dt>
+					<dd>{software}</dd>
+				</>
+			)}
+			<dt>Contribution</dt>
+			<dd>{contribution}</dd>
+			<dt>Output</dt>
+			<dd>
+				{Array.isArray(output) ? (
+					<ul>
+						{output.map((item) => <li>{item}</li>)}
+					</ul>
+				) : output}
+			</dd>
+		</dl>
+
+		<p class="cover-description"><slot /></p>
+
+		<slot name="after-description" />
+	</div>
+
+	<Image
+		class="cover-character"
+		src={character}
+		alt={characterAlt}
+		width={640}
+		widths={[320, 480, 640, 960, 1280]}
+		sizes={`(max-width: 760px) min(90vw, 25rem), ${wide ? 'min(44vw, 58rem)' : 'min(41vw, 56rem)'}`}
+	/>
+</section>
+
+<style>
+	section {
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(0, 45fr) minmax(0, 48fr);
+		align-items: center;
+		column-gap: 7%;
+		min-block-size: calc(100svh - var(--portfolio-nav-height));
+		scroll-margin-block-start: var(--portfolio-nav-height);
+		padding: clamp(2rem, 4svh, 4rem) 4vw clamp(3rem, 8svh, 7rem);
+		font: 400 clamp(1rem, 1.45vw, 1.9rem) / 1.3 'Suisse Intl', sans-serif;
+	}
+
+	.wide {
+		grid-template-columns: minmax(0, 49fr) minmax(0, 47fr);
+		column-gap: 4%;
+	}
+
+	header {
+		margin-block-end: clamp(1rem, 2.5vw, 3rem);
+	}
+
+	h2 {
+		margin: 0;
+		font: 400 clamp(3rem, 5.3vw, 7.25rem) / 1.05 'I Eat Crayons', cursive;
+	}
+
+	p,
+	dl,
+	dd,
+	.project-details ul {
+		margin: 0;
+	}
+
+	.subtitle {
+		margin-block-start: 0.4em;
+		font-size: clamp(0.875rem, 1.2vw, 1.6rem);
+	}
+
+	header:has(.subtitle) {
+		margin-block-end: clamp(1rem, 1.65vw, 2rem);
+	}
+
+	.project-details {
+		display: grid;
+		grid-template-columns: 7.4em minmax(0, 1fr);
+		column-gap: 0.9em;
+		font-size: clamp(0.875rem, 1.2vw, 1.6rem);
+		line-height: 1.25;
+	}
+
+	dt {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		font-weight: 700;
+	}
+
+	dt::after {
+		content: ':' / '';
+		font-weight: 400;
+	}
+
+	.project-details ul {
+		padding-inline-start: 1.45em;
+	}
+
+	.cover-description {
+		max-inline-size: 28em;
+		margin-block: 1.05em;
+	}
+
+	.wide .cover-description {
+		max-inline-size: 32em;
+	}
+
+	.cover-character {
+		display: block;
+		inline-size: min(100%, 41vw, 56rem);
+		block-size: auto;
+	}
+
+	.wide .cover-character {
+		inline-size: min(100%, 44vw, 58rem);
+	}
+
+	@media (max-width: 760px) {
+		section,
+		.wide {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 2.5rem;
+			padding-inline: 5vw;
+		}
+
+		.cover-character,
+		.wide .cover-character {
+			justify-self: center;
+			inline-size: min(100%, 25rem);
+		}
+	}
+</style>

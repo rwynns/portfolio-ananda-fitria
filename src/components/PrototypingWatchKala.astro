@@ -1,78 +1,32 @@
 ---
-import { Image } from "astro:assets";
+import ProjectCover from "./ProjectCover.astro";
 import clockCharacter from "../assets/images/prototyping-section/char-clock.png";
 ---
 
-<section id="watch-kala" aria-labelledby="watch-kala-title">
-    <header>
-        <h2 id="watch-kala-title">watch-KALA</h2>
-        <p>Final Project in College</p>
-    </header>
-    <Image
-        class="clock-character"
-        src={clockCharacter}
-        alt="Hand-drawn character holding a large analog clock"
-        width={560}
-        widths={[280, 420, 560, 840, 1120]}
-        sizes="(max-width: 700px) min(74vw, 22rem), min(29vw, 35rem)"
-    />
-    <p class="watch-description">
-        A sustainable product design project exploring the transformation of recycled plastic
-        shopping bags and bamboo into a functional timepiece. Developed in collaboration
-        with Saung Angklung Udjo as a final-year project.
-    </p>
-</section>
+<ProjectCover
+    id="watch-kala"
+    title="watch-KALA"
+    subtitle="Final Project in College"
+    character={clockCharacter}
+    characterAlt="Hand-drawn character carrying a large clock"
+    role="Product Designer"
+    contribution="sustainable product development, material exploration, and functional watch design using recycled plastic bags and bamboo"
+    output="Functional watch prototype made from recycled materials, developed in collaboration with Saung Angklung Udjo"
+    wide
+>
+    A sustainable product design project exploring the transformation of recycled plastic shopping bags and bamboo
+    into a functional timepiece. Developed in collaboration with Saung Angklung Udjo as a final-year project.
+</ProjectCover>
 
-<style>
-    section {
-        box-sizing: border-box;
-        display: grid;
-        align-content: center;
-        justify-items: center;
-        min-block-size: calc(100svh - var(--portfolio-nav-height));
-        padding-block: 1.5rem clamp(2.5rem, 6svh, 4.5rem);
-        scroll-margin-block-start: var(--portfolio-nav-height);
-        background: #fff;
-        color: #000;
-        font: 400 clamp(1rem, 1.35vw, 1.625rem) / 1.25 "Suisse Intl", sans-serif;
-        text-align: center;
-    }
-
-    h2 {
-        margin: 0;
-        font: 400 clamp(2.75rem, 4.45vw, 5.34rem) / 1.17 "I Eat Crayons", cursive;
-    }
-
-    p {
-        margin: 0;
-    }
-
-    .clock-character {
-        display: block;
-        inline-size: min(29vw, 35rem);
-        block-size: auto;
-        margin-block-start: clamp(0.3rem, 0.45vw, 0.55rem);
-        position: relative;
-        inset-inline-end: min(1.5vw, 1.8rem);
-    }
-
-    .watch-description {
-        inline-size: min(73%, 87rem);
-        margin-block-start: clamp(2rem, 5.55vw, 6.65rem);
-    }
-
-    @media (max-width: 700px) {
-        section {
-            padding-block: 2rem 3rem;
+<style is:global>
+    @media (min-width: 761px) {
+        #watch-kala {
+            padding-inline: 6vw;
         }
 
-        .clock-character {
-            inline-size: min(74vw, 22rem);
-        }
-
-        .watch-description {
-            inline-size: min(88%, 34rem);
-            text-wrap: pretty;
+        #watch-kala .cover-character {
+            justify-self: center;
+            max-inline-size: min(100%, 36vw, 51rem);
         }
     }
 </style>

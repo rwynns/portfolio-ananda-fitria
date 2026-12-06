@@ -1,7 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import character from "../assets/images/character-vest.png";
-import ChapterNavigation from "../components/ChapterNavigation.astro";
+import earthPortrait from '../assets/images/make-section/the-gifts-of-the-earth-1.png';
+import earthPattern from '../assets/images/make-section/the-gifts-of-the-earth-2.png';
+import peculiarPortrait from '../assets/images/make-section/a-peculliar-world-1.png';
+import peculiarPattern from '../assets/images/make-section/a-peculliar-world-2.png';
+import guardiansPortrait from '../assets/images/make-section/guardians-of-the-garden-1.png';
+import guardiansPattern from '../assets/images/make-section/guardians-of-the-garden-2.png';
+import uripPortrait from '../assets/images/make-section/urip-iku-urup-1.png';
+import uripPattern from '../assets/images/make-section/urip-iku-urup-2.png';
+import PlayScarfPattern from "../components/PlayScarfPattern.astro";
+import PlayScarfShowcase from "../components/PlayScarfShowcase.astro";
 import PlayStickerProject from "../components/PlayStickerProject.astro";
 import PlayStickerShowcase from "../components/PlayStickerShowcase.astro";
 import PlayWorkStickerShowcase from "../components/PlayWorkStickerShowcase.astro";
@@ -25,23 +34,58 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
                     loading="eager"
                     fetchpriority="high"
                 />
-                <p class="play-subtitle">
-                    <a href="#funny-sticker-project">Funny Sticker Project</a>
-                </p>
+                <ul class="play-projects" aria-label="Projects" role="list">
+                    <li><a href="#scarf-pattern-design">Pattern Design</a></li>
+                    <li><a href="#funny-sticker-project">Funny Sticker Project</a></li>
+                </ul>
             </div>
             <p class="play-description cover-description">
-                A playful exploration of creativity through personal sticker
-                projects. <strong>Experimenting with illustrations, characters,
-                expressions, and visual ideas to create fun, expressive, and
-                relatable designs.</strong> A space to enjoy the creative process, try
-                new styles, and let imagination run freely.
+                A playful collection of personal projects featuring Pattern Design and Funny Sticker Illustrations.{" "}
+                <strong>Exploring creativity through colors, patterns, and playful visuals, combining experimentation with
+                illustration and everyday inspiration.</strong>
             </p>
         </section>
+        <PlayScarfPattern />
+        <PlayScarfShowcase
+            id="the-gifts-of-the-earth"
+            title="The Gifts of the Earth"
+            description="A celebration of the plants that nourish and sustain life. Corn, rice, leaves, and organic forms are transformed into a harmonious botanical composition, symbolizing the richness and abundance of the earth."
+            portrait={earthPortrait}
+            portraitAlt="Ananda holding the finished botanical scarf in front of enlarged motifs"
+            pattern={earthPattern}
+            patternAlt="Square scarf pattern with symmetrical botanical motifs in green, lavender, red, and gold"
+        />
+        <PlayScarfShowcase
+            id="a-peculiar-world"
+            title="A Peculiar World"
+            description="A playful composition built around a curious, imaginary figure surrounded by organic shapes, expressive lines, and unexpected details. The unusual character creates a sense of imagination and curiosity, while the flowing elements bring the whole design together in a fun and expressive way."
+            portrait={peculiarPortrait}
+            portraitAlt="Ananda holding the A Peculiar World scarf, surrounded by enlarged motifs from the design"
+            pattern={peculiarPattern}
+            patternAlt="Square scarf pattern with symmetrical imaginary figures and flowing lines in olive, rust, and pale blue"
+        />
+        <PlayScarfShowcase
+            id="guardians-of-the-garden"
+            title="Guardians of the Garden"
+            description="Imagined creatures emerge among botanical forms, creating a playful yet mysterious ornamental world. Their symmetrical arrangement transforms the scarf into a mythical garden filled with movement, character, and hidden stories."
+            portrait={guardiansPortrait}
+            portraitAlt="Ananda holding the Guardians of the Garden scarf in front of enlarged motifs from the design"
+            pattern={guardiansPattern}
+            patternAlt="Square scarf with a rust-colored border, mirrored creatures, and blue and ochre botanical motifs"
+        />
+        <PlayScarfShowcase
+            id="urip-iku-urup"
+            title="Urip Iku Urup"
+            description="Inspired by the Javanese philosophy Urip Iku Urup, this scarf portrays life as a flame—something that should glow, grow, and bring light to others. Abstract flame-like forms radiate from the center, creating a continuous flow of energy and warmth."
+            portrait={uripPortrait}
+            portraitAlt="Ananda holding the Urip Iku Urup scarf in front of enlarged motifs from the design"
+            pattern={uripPattern}
+            patternAlt="Square scarf pattern with mirrored orange, gold, and blue flame-like forms radiating from the center"
+        />
         <PlayStickerProject />
         <PlayStickerShowcase />
         <PlayWorkStickerShowcase />
     </main>
-    <ChapterNavigation next={{ title: 'Prototyping', href: '/prototyping/' }} />
 </PortfolioLayout>
 
 <style>
@@ -54,7 +98,7 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
         background: #fff;
         color: #000;
         font:
-            400 clamp(1rem, 1.42vw, 1.72rem) / 1.32 "Suisse Intl",
+            400 clamp(1rem, 1.75vw, 2.1rem) / 1.28 "Suisse Intl",
             sans-serif;
         text-align: center;
     }
@@ -82,28 +126,33 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
         pointer-events: none;
     }
 
-    .play-subtitle {
+    .play-projects {
         margin: clamp(1rem, 2.2vw, 2.64rem) 0 0;
-        padding-inline-start: min(1.5vw, 1.8rem);
-        font-size: clamp(1rem, 1.62vw, 1.95rem);
+        padding: 0;
+        list-style: none;
         font-weight: 700;
     }
 
-    .play-subtitle a {
+    .play-projects a {
         color: inherit;
         text-decoration: none;
         text-underline-offset: 0.18em;
     }
 
-    .play-subtitle a:is(:hover, :focus-visible) {
+    .play-projects a:is(:hover, :focus-visible) {
         text-decoration: underline;
     }
 
     .play-description {
         max-inline-size: 98rem;
-        margin: clamp(2.25rem, 4.8vw, 5.5rem) auto 0;
+        margin: clamp(2rem, 3.25vw, 4rem) auto 0;
         inline-size: 86%;
         text-wrap: balance;
+    }
+
+    .play-description strong {
+        display: block;
+        font-weight: 700;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -136,9 +185,8 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
             inline-size: var(--character-width);
         }
 
-        .play-subtitle {
+        .play-projects {
             margin-block-start: 1.15rem;
-            padding-inline-start: 0;
             font-size: clamp(0.95rem, 4vw, 1.25rem);
         }
 

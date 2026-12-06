@@ -104,19 +104,20 @@ const home = page ? "/" : "";
     if (header && styledSections.length) {
         const updateWorkHeader = () => {
             const headerBounds = header.getBoundingClientRect();
+            const stickyEdge = headerBounds.bottom + 2;
             const activeSection = styledSections.findLast((section) => {
-                const stickyEdge =
+                const exitEdge =
                     section.dataset.workBackground === "transparent"
                         ? headerBounds.top + 1
-                        : headerBounds.bottom + 2;
+                        : stickyEdge;
                 const { top, bottom } = section.getBoundingClientRect();
-                return top <= stickyEdge && bottom > stickyEdge;
+                return top <= stickyEdge && bottom > exitEdge;
             });
             const accent = activeSection?.dataset.workAccent ?? "";
             const background = activeSection?.dataset.workBackground ?? "";
             header.classList.toggle(
-                "work-header-overlay",
-                background === "transparent",
+                "work-header-shadow",
+                background === "transparent" && accent === "#ffffff",
             );
             if (
                 header.style.getPropertyValue("--work-section-accent") !==
@@ -161,7 +162,7 @@ const home = page ? "/" : "";
         color: var(--work-section-accent, #000000);
     }
 
-    .work-header-overlay {
+    .work-header-shadow {
         text-shadow:
             0 1px 3px #000,
             0 1px 6px #0009;

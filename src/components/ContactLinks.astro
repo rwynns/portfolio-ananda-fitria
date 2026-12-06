@@ -1,18 +1,23 @@
 ---
+import BehanceIcon from '../assets/icons/bootstrap/behance.svg';
+import EmailIcon from '../assets/icons/bootstrap/envelope.svg';
+import InstagramIcon from '../assets/icons/bootstrap/instagram.svg';
+import LinkedInIcon from '../assets/icons/bootstrap/linkedin.svg';
+
 const contacts = [
-	{ name: 'Instagram', label: 'anandafitria__', url: 'https://www.instagram.com/anandafitria__/', icon: 'camera' },
-	{ name: 'LinkedIn', label: 'linkedin.com/in/ananda-fitria181', url: 'https://www.linkedin.com/in/ananda-fitria181/', icon: 'in' },
-	{ name: 'Behance', label: 'behance.net/ananda_fitria', url: 'https://www.behance.net/ananda_fitria', icon: 'Bē' },
-	{ name: 'Email', label: 'anandafitria181@gmail.com', url: 'mailto:anandafitria181@gmail.com', icon: 'mail' },
+	{ name: 'Instagram', label: 'anandafitria__', url: 'https://www.instagram.com/anandafitria__/', Icon: InstagramIcon },
+	{ name: 'LinkedIn', label: 'linkedin.com/in/ananda-fitria181', url: 'https://www.linkedin.com/in/ananda-fitria181/', Icon: LinkedInIcon },
+	{ name: 'Behance', label: 'behance.net/ananda_fitria', url: 'https://www.behance.net/ananda_fitria', Icon: BehanceIcon },
+	{ name: 'Email', label: 'anandafitria181@gmail.com', url: 'mailto:anandafitria181@gmail.com', Icon: EmailIcon },
 ];
 ---
 
 <ul class="contacts" role="list">
-	{contacts.map(({ name, label, url, icon }) => (
+	{contacts.map(({ name, label, url, Icon }) => (
 		<li>
 			<a href={url} aria-label={`${name}: ${label}`}>
-				<span class:list={['contact-icon', icon]} aria-hidden="true">
-					{icon === 'camera' || icon === 'mail' ? '' : icon}
+				<span class="contact-icon" aria-hidden="true">
+					<Icon width="1em" height="1em" focusable="false" />
 				</span>
 				<span class="contact-label">{label}</span>
 			</a>
@@ -57,41 +62,8 @@ const contacts = [
 	}
 
 	.contact-icon {
-		box-sizing: border-box;
-		position: relative;
-		display: inline-grid;
+		display: flex;
 		flex: 0 0 1em;
-		place-items: center;
-		width: 1em;
-		font-size: 0.95em;
-		font-weight: 700;
-		white-space: nowrap;
-	}
-
-	.camera,
-	.mail {
-		height: 0.83em;
-		border: 1px solid;
-		border-radius: 0.15em;
-	}
-
-	.camera::before {
-		content: '';
-		width: 0.32em;
-		aspect-ratio: 1;
-		border: 1px solid;
-		border-radius: 50%;
-	}
-
-	.mail::before {
-		content: '';
-		position: absolute;
-		top: 0.02em;
-		width: 0.42em;
-		aspect-ratio: 1;
-		border-right: 1px solid;
-		border-bottom: 1px solid;
-		transform: rotate(45deg);
 	}
 
 	@container (min-width: 30rem) {

@@ -1,0 +1,31 @@
+<section
+	id="one-day-one-3d-gallery"
+	aria-label="One Day One 3D challenge calendar video"
+	data-work-background="transparent"
+	data-work-accent="#000000"
+>
+	<video
+		data-make-autoplay
+		muted
+		loop
+		playsinline
+		preload="none"
+		poster="/assets/videos/3d-challenge-poster.webp"
+	>
+		<source src="/assets/videos/3d-challenge-web.mp4" type="video/mp4" />
+	</video>
+</section>
+
+<style>
+	section {
+		background: #fff;
+		scroll-margin-block-start: var(--portfolio-nav-height);
+	}
+
+	video {
+		display: block;
+		inline-size: 100%;
+		block-size: 100svh;
+		object-fit: contain;
+	}
+</style>

@@ -40,6 +40,17 @@ const { title } = Astro.props;
         font-weight: 600;
     }
 
+    @media (hover: hover) and (pointer: fine) {
+        body {
+            cursor: url('/assets/portfolio-cursor.png') 2 0, default;
+        }
+
+        :any-link,
+        button:enabled {
+            cursor: inherit;
+        }
+    }
+
     @media (max-width: 700px) {
         :root {
             --portfolio-nav-height: 6.75rem;
