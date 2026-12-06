@@ -1,11 +1,18 @@
 ---
+import PhotoshopIcon from '../assets/icons/creative-tools/photoshop.svg';
+import ProcreateIcon from '../assets/icons/creative-tools/procreate.svg';
+import CapCutIcon from '../assets/icons/creative-tools/capcut.svg';
+import IllustratorIcon from '../assets/icons/creative-tools/illustrator.svg';
+import NomadSculptIcon from '../assets/icons/creative-tools/nomad-sculpt.svg';
+import FigmaIcon from '../assets/icons/creative-tools/figma.svg';
+
 const tools = [
-	{ name: 'Adobe Photoshop', skills: ['Photo editing and manipulation', 'Image compositing', 'Visual enhancement'] },
-	{ name: 'Procreate', skills: ['Digital illustration', 'Character development', 'Hand-drawn elements', 'Visual exploration'] },
-	{ name: 'CapCut', skills: ['Short-form video editing', 'Social media content editing'] },
-	{ name: 'Adobe Illustrator', skills: ['Vector illustration', 'Layout and graphic composition', 'Marketing materials'] },
-	{ name: 'Nomad Sculpt', skills: ['3D modeling and sculpting', 'Character and object creation', 'Installation visualization'] },
-	{ name: 'Figma', skills: ['Website layout design', 'Layout and graphic composition'] },
+	{ prefix: 'Adobe', name: 'Photoshop', Icon: PhotoshopIcon, skills: ['Photo editing and manipulation', 'Image compositing', 'Visual enhancement'] },
+	{ name: 'Procreate', Icon: ProcreateIcon, skills: ['Digital illustration', 'Character development', 'Hand-drawn elements', 'Visual exploration'] },
+	{ name: 'CapCut', Icon: CapCutIcon, skills: ['Short-form video editing', 'Social media content editing'] },
+	{ prefix: 'Adobe', name: 'Illustrator', Icon: IllustratorIcon, skills: ['Vector illustration', 'Layout and graphic composition', 'Marketing materials'] },
+	{ prefix: 'Nomad', name: 'Sculpt', Icon: NomadSculptIcon, skills: ['3D modeling and sculpting', 'Character and object creation', 'Installation visualization'] },
+	{ name: 'Figma', Icon: FigmaIcon, skills: ['Website layout design', 'Layout and graphic composition'] },
 ];
 
 const languages = [
@@ -37,9 +44,17 @@ const experience = [
 			<div>
 				<h2>Tools &amp; Creative Expertise</h2>
 				<ul class="tools" role="list">
-					{tools.map(({ name, skills }) => (
+					{tools.map(({ prefix, name, Icon, skills }) => (
 						<li>
-							<h3>{name}</h3>
+							<h3>
+								{prefix && `${prefix} `}
+								<span class="tool-name-with-logo">
+									{name}
+									<span class="tool-logo" aria-hidden="true">
+										<Icon width="1.125em" height="1.125em" focusable="false" />
+									</span>
+								</span>
+							</h3>
 							<ul class="tool-skills">
 								{skills.map((skill) => <li>{skill}</li>)}
 							</ul>
@@ -108,7 +123,7 @@ const experience = [
 
 	.background-details {
 		display: grid;
-		align-content: start;
+		align-content: space-between;
 		gap: clamp(1.5rem, 3dvh, 2rem);
 	}
 
@@ -139,6 +154,17 @@ const experience = [
 
 	h3 {
 		margin: 0 0 0.25rem;
+	}
+
+	.tool-name-with-logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+	}
+
+	.tool-logo {
+		display: flex;
+		color: #222;
 	}
 
 	p,
@@ -199,6 +225,10 @@ const experience = [
 	@media (max-width: 640px) {
 		h2 {
 			font-size: 2.375rem;
+		}
+
+		h3 {
+			font-size: 1rem;
 		}
 
 		.tools {
