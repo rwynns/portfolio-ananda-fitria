@@ -34,17 +34,17 @@ const titleId = `${id}-title`;
 		</header>
 
 		<dl class="project-details">
-			<dt>Role</dt>
+			<dt>Role<span aria-hidden="true">:</span></dt>
 			<dd>{role}</dd>
 			{software && (
 				<>
-					<dt>Software</dt>
+					<dt>Software<span aria-hidden="true">:</span></dt>
 					<dd>{software}</dd>
 				</>
 			)}
-			<dt>Contribution</dt>
+			<dt>Contribution<span aria-hidden="true">:</span></dt>
 			<dd>{contribution}</dd>
-			<dt>Output</dt>
+			<dt>Output<span aria-hidden="true">:</span></dt>
 			<dd>
 				{Array.isArray(output) ? (
 					<ul>
@@ -127,8 +127,7 @@ const titleId = `${id}-title`;
 		font-weight: 700;
 	}
 
-	dt::after {
-		content: ':' / '';
+	.project-details dt span {
 		font-weight: 400;
 	}
 

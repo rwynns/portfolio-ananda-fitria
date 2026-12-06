@@ -19,6 +19,7 @@ import WorkRosaStopMotion from '../components/WorkRosaStopMotion.astro';
 import WorkSocialMedia from '../components/WorkSocialMedia.astro';
 import WorkWebsiteAtsiriJawa from '../components/WorkWebsiteAtsiriJawa.astro';
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import ChapterNavigation from '../components/ChapterNavigation.astro';
 ---
 
 <PortfolioLayout title="Work — Ananda Fitria">
@@ -94,6 +95,7 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 		<WorkRosaCampaignProcess />
 		<WorkRosaStopMotion />
 	</main>
+	<ChapterNavigation next={{ title: 'Make', href: '/make/' }} />
 </PortfolioLayout>
 
 <style>

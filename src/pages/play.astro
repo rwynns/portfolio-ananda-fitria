@@ -16,6 +16,7 @@ import PlayStickerShowcase from "../components/PlayStickerShowcase.astro";
 import PlayWorkStickerShowcase from "../components/PlayWorkStickerShowcase.astro";
 import PortfolioNav from "../components/PortfolioNav.astro";
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import ChapterNavigation from "../components/ChapterNavigation.astro";
 ---
 
 <PortfolioLayout title="Play — Ananda Fitria">
@@ -35,12 +36,12 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
                     fetchpriority="high"
                 />
                 <ul class="play-projects" aria-label="Projects" role="list">
-                    <li><a href="#scarf-pattern-design">Pattern Design</a></li>
+                    <li><a href="#scarf-pattern-design">Pattern Design-Scarf</a></li>
                     <li><a href="#funny-sticker-project">Funny Sticker Project</a></li>
                 </ul>
             </div>
             <p class="play-description cover-description">
-                A playful collection of personal projects featuring Pattern Design and Funny Sticker Illustrations.{" "}
+                A playful collection of personal projects featuring Pattern Design-Scarf and Funny Sticker Illustrations.{" "}
                 <strong>Exploring creativity through colors, patterns, and playful visuals, combining experimentation with
                 illustration and everyday inspiration.</strong>
             </p>
@@ -86,6 +87,7 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
         <PlayStickerShowcase />
         <PlayWorkStickerShowcase />
     </main>
+    <ChapterNavigation next={{ title: 'Prototyping', href: '/prototyping/' }} />
 </PortfolioLayout>
 
 <style>

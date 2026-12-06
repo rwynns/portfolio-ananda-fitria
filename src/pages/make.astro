@@ -6,6 +6,7 @@ import MakeOneDayOne3DVideo from '../components/MakeOneDayOne3DVideo.astro';
 import MakeOneDayOne3DScene from '../components/MakeOneDayOne3DScene.astro';
 import PortfolioNav from '../components/PortfolioNav.astro';
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import ChapterNavigation from '../components/ChapterNavigation.astro';
 ---
 
 <PortfolioLayout title="Make — Ananda Fitria">
@@ -41,6 +42,7 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 		<MakeOneDayOne3DScene scene="frog" />
 		<MakeOneDayOne3DScene scene="flower" />
 	</main>
+	<ChapterNavigation next={{ title: 'Play', href: '/play/' }} />
 </PortfolioLayout>
 
 <script>

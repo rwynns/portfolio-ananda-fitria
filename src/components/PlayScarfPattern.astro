@@ -5,7 +5,7 @@ import scarfCharacter from '../assets/images/make-section/char-scarf.png';
 
 <ProjectCover
 	id="scarf-pattern-design"
-	title="Scarf"
+	title="Pattern Design-Scarf"
 	character={scarfCharacter}
 	characterAlt="Hand-drawn character wearing a flowing scarf with floral patterns"
 	role="Pattern Designer"
@@ -19,3 +19,15 @@ import scarfCharacter from '../assets/images/make-section/char-scarf.png';
 	An exploration of pattern design through playful illustrations and visual compositions. Developed to create
 	a unique scarf pattern by combining colors, shapes, and graphic elements into a cohesive design.
 </ProjectCover>
+
+<style is:global>
+	#scarf-pattern-design-title {
+		font-size: min(4.45vw, 6.5rem);
+	}
+
+	@media (max-width: 760px) {
+		#scarf-pattern-design-title {
+			font-size: min(8.35vw, 3.5rem);
+		}
+	}
+</style>
